@@ -1,5 +1,5 @@
 ---
-import { waLink } from '../data/shop';
+import { waLink, shop } from '../data/shop';
 const options = [
   { label: 'Ein Geschenk zusammenstellen lassen', text: 'Hallo Traumland-Team, ich suche ein Geschenk. Anlass: … Alter des Kindes: … Budget: …' },
   { label: 'Frage zu Größe oder Artikel', text: 'Hallo Traumland-Team, ich habe eine Frage zu einer Größe bzw. einem Artikel: …' },
@@ -7,11 +7,11 @@ const options = [
   { label: 'Beratungstermin anfragen', text: 'Hallo Traumland-Team, ich hätte gern einen Beratungstermin. Anlass: … Wunschtag: …' },
 ];
 ---
-<div class="chat" id="chat">
+<div class="chat" id="chat" data-wa={shop.whatsapp}>
   <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Nachricht an Traumland" aria-hidden="true" inert>
     <div class="chat-head">
       <p class="chat-title">Nachricht an Traumland</p>
-      <p class="chat-sub">Wir antworten in der Regel am selben Tag.</p>
+      <p class="chat-sub">Rückmeldung in der Regel binnen 24 Stunden.</p>
     </div>
     <div class="chat-body">
       <p class="chat-bubble">Hallo! Wobei dürfen wir helfen?</p>
@@ -19,7 +19,12 @@ const options = [
         <a class="chat-opt" href={waLink(o.text)} target="_blank" rel="noopener">{o.label}<span aria-hidden="true">→</span></a>
       ))}
       <a class="chat-opt" href="/termin">Beratungstermin anfragen<span aria-hidden="true">→</span></a>
-      <p class="chat-note">Öffnet WhatsApp. Lieber telefonieren? 0941 51049</p>
+      <form class="chat-free" id="chat-free">
+        <label for="chat-text" class="chat-label">Oder schreiben Sie uns direkt</label>
+        <textarea id="chat-text" rows="3" placeholder="Ihre Nachricht an uns …" required></textarea>
+        <button type="submit" class="btn btn-solid chat-send">Per WhatsApp senden</button>
+      </form>
+      <p class="chat-note">Eilig? Dann rufen Sie uns gerne an: <a class="link-static" href="tel:+4994151049">0941 51049</a></p>
     </div>
   </div>
   <button class="chat-btn" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat-panel">
@@ -31,7 +36,7 @@ const options = [
   .chat { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
   .chat-btn { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 22px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); font: 500 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(34,40,58,.22); transition: transform .35s var(--ease), background .35s; }
   .chat-btn:hover { transform: translateY(-2px); background: var(--accent); border-color: var(--accent); }
-  .chat-panel { width: 340px; background: #fffdf8; border: 1px solid var(--ink); box-shadow: 0 18px 50px rgba(34,40,58,.22); transform-origin: bottom right; opacity: 0; transform: translateY(12px) scale(.97); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease); }
+  .chat-panel { width: 360px; max-height: calc(100vh - 110px); overflow-y: auto; background: #fffdf8; border: 1px solid var(--ink); box-shadow: 0 18px 50px rgba(34,40,58,.22); transform-origin: bottom right; opacity: 0; transform: translateY(12px) scale(.97); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease); }
   .chat.is-open .chat-panel { opacity: 1; transform: none; pointer-events: auto; }
   .chat-head { padding: 18px 20px; border-bottom: 1px solid var(--line); }
   .chat-title { font-family: var(--serif); font-size: 24px; font-weight: 500; }
@@ -40,6 +45,11 @@ const options = [
   .chat-bubble { background: var(--sand); padding: 12px 14px; font-size: 15px; margin-bottom: 8px; align-self: flex-start; }
   .chat-opt { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--sand-dark); text-decoration: none; font-size: 15px; transition: padding .3s var(--ease), color .3s; }
   .chat-opt:hover { padding-left: 6px; color: var(--accent); }
+  .chat-free { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .chat-label { font-size: 14px; font-weight: 500; }
+  .chat-free textarea { border: 1px solid var(--line); background: #fff; padding: 10px 12px; font: 400 15px var(--sans); color: var(--ink); resize: vertical; min-height: 76px; }
+  .chat-free textarea:focus { outline: none; border-color: var(--ink); }
+  .chat-send { min-height: 46px; font-size: 12px; }
   .chat-note { font-size: 14px; color: var(--ink-soft); margin-top: 12px; }
   @media (max-width: 760px) { .chat { right: 12px; bottom: 84px; } .chat-btn { display: none; } .chat-panel { width: calc(100vw - 24px); max-width: 360px; } }
 </style>
@@ -57,4 +67,12 @@ const options = [
   document.getElementById('chat-btn')?.addEventListener('click', () => toggle());
   document.querySelectorAll('[data-chat-toggle]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); toggle(); }));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  document.getElementById('chat-free')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ta = document.getElementById('chat-text') as HTMLTextAreaElement | null;
+    const text = ta?.value.trim();
+    if (!text) { ta?.focus(); return; }
+    window.open(`https://wa.me/${chat?.dataset.wa}?text=${encodeURIComponent('Hallo Traumland-Team, ' + text)}`, '_blank', 'noopener');
+    if (ta) ta.value = '';
+  });
 </script>
