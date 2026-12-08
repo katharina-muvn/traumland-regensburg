@@ -1,0 +1,90 @@
+---
+import { shop } from '../data/shop';
+import OpenStatus from './OpenStatus.astro';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#sortiment', label: 'Sortiment' },
+  { href: '/#service', label: 'Service' },
+  { href: '/petit-bateau', label: 'Petit Bateau' },
+  { href: '/ratgeber', label: 'Ratgeber' },
+  { href: '/#besuch', label: 'Besuch' },
+];
+---
+<div class="topline">
+  <div class="wrap topline-in">
+    <span class="cap">{shop.street} · Regensburger Altstadt</span>
+    <span class="cap"><OpenStatus /></span>
+  </div>
+</div>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <nav class="hdr-nav" aria-label="Hauptnavigation">
+      {nav.slice(0, 3).map((n) => <a class={`cap link ${path.startsWith(n.href) && n.href !== '/' ? 'is-active' : ''}`} href={n.href}>{n.label}</a>)}
+    </nav>
+    <a href="/" class="hdr-logo" aria-label="Traumland Startseite">
+      <img src="/images/logo.png" alt="Traumland Kinderwäsche und Kindermode" width="640" height="406" />
+    </a>
+    <div class="hdr-right">
+      <nav class="hdr-nav" aria-label="Weitere Navigation">
+        {nav.slice(3).map((n) => <a class={`cap link ${path.startsWith(n.href) ? 'is-active' : ''}`} href={n.href}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn-solid hdr-btn" href="/termin">Termin</a>
+    </div>
+    <button class="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mnav">
+      <span></span><span></span>
+    </button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile Navigation">
+    {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <a href="/termin">Beratungstermin</a>
+    <a href={`tel:${shop.phoneIntl}`}>Anrufen: {shop.phone}</a>
+  </nav>
+</header>
+
+<style>
+  .topline { border-bottom: 1px solid var(--line); }
+  .topline-in { display: flex; justify-content: space-between; gap: 16px; padding-top: 9px; padding-bottom: 9px; flex-wrap: wrap; }
+  .hdr { position: sticky; top: 0; z-index: 40; background: rgba(247, 244, 238, .94); backdrop-filter: blur(8px); transition: box-shadow .4s var(--ease); }
+  .hdr.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+  .hdr-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-top: 16px; padding-bottom: 16px; transition: padding .4s var(--ease); }
+  .hdr.is-scrolled .hdr-in { padding-top: 8px; padding-bottom: 8px; }
+  .hdr-nav { display: flex; gap: 28px; flex-wrap: wrap; }
+  .hdr-nav a { text-decoration: none; }
+  .hdr-logo img { height: 88px; width: auto; transition: height .4s var(--ease); }
+  .hdr.is-scrolled .hdr-logo img { height: 60px; }
+  .hdr-right { display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
+  .hdr-btn { min-height: 46px; padding: 0 20px; }
+  .burger { display: none; width: 46px; height: 46px; border: 1px solid var(--ink); background: transparent; position: relative; cursor: pointer; justify-self: end; }
+  .burger span { position: absolute; left: 12px; right: 12px; height: 1px; background: var(--ink); transition: transform .35s var(--ease); }
+  .burger span:first-child { top: 18px; } .burger span:last-child { top: 26px; }
+  .burger[aria-expanded='true'] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .burger[aria-expanded='true'] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .mnav { display: none; }
+  @media (max-width: 1020px) {
+    .hdr-in { grid-template-columns: auto 1fr; }
+    .hdr-in > .hdr-nav, .hdr-right { display: none; }
+    .hdr-logo img { height: 62px; }
+    .burger { display: block; }
+    .mnav { display: grid; max-height: 0; overflow: hidden; transition: max-height .5s var(--ease); background: var(--paper); }
+    .mnav.is-open { max-height: 520px; border-bottom: 1px solid var(--line); }
+    .mnav a { padding: 16px 20px; border-top: 1px solid var(--sand-dark); font-family: var(--serif); font-size: 24px; text-decoration: none; }
+    .topline-in span:first-child { display: none; }
+  }
+</style>
+
+<script>
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  const burger = document.querySelector('.burger');
+  const mnav = document.getElementById('mnav');
+  burger?.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', String(open));
+    mnav?.classList.toggle('is-open', open);
+  });
+  mnav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    burger?.setAttribute('aria-expanded', 'false'); mnav.classList.remove('is-open');
+  }));
+</script>

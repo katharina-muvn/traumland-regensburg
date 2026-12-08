@@ -1,0 +1,57 @@
+---
+import { waLink } from '../data/shop';
+const options = [
+  { label: 'Ein Geschenk zusammenstellen lassen', text: 'Hallo Traumland-Team, ich suche ein Geschenk. Anlass: … Alter des Kindes: … Budget: …' },
+  { label: 'Frage zu Größe oder Artikel', text: 'Hallo Traumland-Team, ich habe eine Frage zu einer Größe bzw. einem Artikel: …' },
+  { label: 'Ist ein Artikel vorrätig?', text: 'Hallo Traumland-Team, habt ihr folgenden Artikel vorrätig: … in Größe …?' },
+  { label: 'Beratungstermin anfragen', text: 'Hallo Traumland-Team, ich hätte gern einen Beratungstermin. Anlass: … Wunschtag: …' },
+];
+---
+<div class="chat" id="chat">
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Nachricht an Traumland" aria-hidden="true">
+    <div class="chat-head">
+      <p class="chat-title">Nachricht an Traumland</p>
+      <p class="chat-sub">Wir antworten in der Regel am selben Tag.</p>
+    </div>
+    <div class="chat-body">
+      <p class="chat-bubble">Hallo! Wobei dürfen wir helfen?</p>
+      {options.map((o) => (
+        <a class="chat-opt" href={waLink(o.text)} target="_blank" rel="noopener">{o.label}<span aria-hidden="true">→</span></a>
+      ))}
+      <p class="chat-note">Öffnet WhatsApp. Lieber telefonieren? 0941 51049</p>
+    </div>
+  </div>
+  <button class="chat-btn" id="chat-btn" type="button" aria-expanded="false" aria-controls="chat-panel">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+    <span>Nachricht schreiben</span>
+  </button>
+</div>
+<style>
+  .chat { position: fixed; right: 24px; bottom: 24px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .chat-btn { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 22px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); font: 500 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(34,40,58,.22); transition: transform .35s var(--ease), background .35s; }
+  .chat-btn:hover { transform: translateY(-2px); background: var(--accent); border-color: var(--accent); }
+  .chat-panel { width: 340px; background: #fffdf8; border: 1px solid var(--ink); box-shadow: 0 18px 50px rgba(34,40,58,.22); transform-origin: bottom right; opacity: 0; transform: translateY(12px) scale(.97); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease); }
+  .chat.is-open .chat-panel { opacity: 1; transform: none; pointer-events: auto; }
+  .chat-head { padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .chat-title { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+  .chat-sub { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .chat-body { padding: 16px 20px 18px; display: flex; flex-direction: column; }
+  .chat-bubble { background: var(--sand); padding: 12px 14px; font-size: 15px; margin-bottom: 8px; align-self: flex-start; }
+  .chat-opt { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--sand-dark); text-decoration: none; font-size: 15px; transition: padding .3s var(--ease), color .3s; }
+  .chat-opt:hover { padding-left: 6px; color: var(--accent); }
+  .chat-note { font-size: 12px; color: var(--ink-soft); margin-top: 12px; }
+  @media (max-width: 760px) { .chat { right: 12px; bottom: 84px; } .chat-btn { display: none; } .chat-panel { width: calc(100vw - 24px); max-width: 360px; } }
+</style>
+<script>
+  const chat = document.getElementById('chat');
+  const panel = document.getElementById('chat-panel');
+  const toggle = (open?: boolean) => {
+    const o = open ?? !chat?.classList.contains('is-open');
+    chat?.classList.toggle('is-open', o);
+    panel?.setAttribute('aria-hidden', String(!o));
+    document.querySelectorAll('[data-chat-toggle], #chat-btn').forEach((b) => b.setAttribute('aria-expanded', String(o)));
+  };
+  document.getElementById('chat-btn')?.addEventListener('click', () => toggle());
+  document.querySelectorAll('[data-chat-toggle]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); toggle(); }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+</script>

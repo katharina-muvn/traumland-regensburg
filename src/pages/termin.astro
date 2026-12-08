@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { shop } from '../data/shop';
+---
+<Base
+  title="Beratungstermin bei Traumland Regensburg · Erstausstattung, Geschenke, Größen"
+  description="Vereinbaren Sie eine persönliche Beratung bei Traumland in der Regensburger Altstadt: Erstausstattung, Geschenke zur Geburt und Taufe, Größenberatung für Petit Bateau."
+>
+  <section class="wrap tp">
+    <div class="tp-text">
+      <p class="cap reveal">Persönliche Beratung</p>
+      <h1 class="reveal reveal-d1">Nehmen Sie sich Zeit. Wir tun es auch.</h1>
+      <p class="reveal reveal-d2">Eine halbe Stunde nur für Sie, ohne Gedränge und ohne Verkaufsdruck. Ob Erstausstattung, Taufe, Geschenk oder Größenfrage: Unser Team aus erfahrenen Müttern und Großmüttern berät Sie in Ruhe.</p>
+      <p class="reveal reveal-d2">Schicken Sie uns Ihren Wunschtermin. Wir bestätigen ihn persönlich, meist noch am selben Tag.</p>
+      <ul class="tp-list reveal reveal-d3">
+        <li>Kostenlos und unverbindlich</li>
+        <li>Gern mit Mama, Oma oder Partner</li>
+        <li>Mitten in der Altstadt, {shop.street}</li>
+      </ul>
+      <p class="reveal reveal-d3" style="margin-top:28px">Lieber direkt sprechen? <a class="link-static" href={`tel:${shop.phoneIntl}`}>{shop.phone}</a></p>
+    </div>
+    <form class="tp-form reveal reveal-d2" id="termin-form" novalidate>
+      <label class="field">Anlass
+        <select name="anlass" required>
+          <option>Erstausstattung</option>
+          <option>Geschenk zur Geburt</option>
+          <option>Taufe</option>
+          <option>Größenberatung</option>
+          <option>Geburtsliste anlegen</option>
+          <option>Etwas anderes</option>
+        </select>
+      </label>
+      <div class="tp-row">
+        <label class="field">Wunschtag<input name="tag" type="date" required /></label>
+        <label class="field">Tageszeit
+          <select name="zeit"><option>vormittags</option><option>mittags</option><option>nachmittags</option></select>
+        </label>
+      </div>
+      <label class="field">Alter des Kindes oder Geburtstermin<input name="alter" type="text" placeholder="z. B. Geburt im März" /></label>
+      <label class="field">Ihr Name<input name="name" type="text" autocomplete="name" required /></label>
+      <label class="field">Anmerkung (optional)<textarea name="notiz" rows="3"></textarea></label>
+      <button class="btn btn-solid" type="submit">Terminwunsch per WhatsApp senden</button>
+      <p class="tp-note">Der Klick öffnet WhatsApp mit Ihrer vorbereiteten Nachricht. Erst wenn Sie dort auf Senden tippen, geht die Anfrage an uns.</p>
+    </form>
+  </section>
+</Base>
+<style>
+  .tp { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-top: 90px; padding-bottom: 120px; align-items: start; }
+  .tp h1 { font-size: clamp(40px, 4.2vw, 58px); margin: 14px 0 26px; }
+  .tp-text p:not(.cap) { font-size: 19px; color: #343a4d; margin-bottom: 16px; max-width: 560px; }
+  .tp-list { margin: 26px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .tp-list li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .tp-form { border: 1px solid var(--ink); background: #fffdf8; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .tp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tp-note { font-size: 13px; color: var(--ink-soft); }
+  @media (max-width: 900px) { .tp { grid-template-columns: 1fr; gap: 48px; padding-top: 56px; } .tp-form { padding: 24px; } }
+</style>
+<script>
+  import { shop } from '../data/shop';
+  const form = document.getElementById('termin-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    if (!d.get('name') || !d.get('tag')) { form.reportValidity(); return; }
+    const tag = new Date(String(d.get('tag'))).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+    const text = [
+      'Hallo Traumland-Team, ich hätte gern einen Beratungstermin.',
+      `Anlass: ${d.get('anlass')}`,
+      `Wunschtag: ${tag}, ${d.get('zeit')}`,
+      d.get('alter') ? `Kind: ${d.get('alter')}` : '',
+      d.get('notiz') ? `Anmerkung: ${d.get('notiz')}` : '',
+      `Name: ${d.get('name')}`,
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+</script>

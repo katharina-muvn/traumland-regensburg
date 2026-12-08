@@ -1,0 +1,50 @@
+---
+import { reviews, shop } from '../data/shop';
+---
+<section class="rev" aria-label="Kundenstimmen">
+  <div class="wrap rev-in">
+    <p class="cap reveal">Stimmen unserer Kundinnen · {shop.rating.value.toFixed(1).replace('.', ',')} von 5 bei Google</p>
+    <div class="rev-stage reveal reveal-d1" aria-live="polite">
+      {reviews.map((r, i) => (
+        <figure class={`rev-q ${i === 0 ? 'is-on' : ''}`}>
+          <blockquote>„{r.text}“</blockquote>
+          <figcaption class="cap">{r.author} · Google</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="rev-dots" role="tablist" aria-label="Bewertung wählen">
+      {reviews.map((_, i) => <button type="button" role="tab" aria-label={`Bewertung ${i + 1}`} aria-selected={i === 0 ? 'true' : 'false'} data-i={i}></button>)}
+    </div>
+    <div class="rev-ctas reveal reveal-d2">
+      <a class="link-static cap" href={shop.reviewsUrl} target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a>
+      <a class="link-static cap" href={shop.reviewsUrl} target="_blank" rel="noopener">Selbst eine Bewertung schreiben</a>
+    </div>
+  </div>
+</section>
+<style>
+  .rev { padding: 110px 0; text-align: center; border-bottom: 1px solid var(--line); }
+  .rev-in { max-width: 980px; }
+  .rev-stage { display: grid; margin-top: 30px; }
+  .rev-q { grid-area: 1 / 1; margin: 0; opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); pointer-events: none; }
+  .rev-q.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .rev-q blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.3; }
+  .rev-q figcaption { margin-top: 24px; }
+  .rev-dots { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+  .rev-dots button { width: 34px; height: 24px; border: 0; background: none; cursor: pointer; position: relative; }
+  .rev-dots button::after { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--line); transition: background .4s; }
+  .rev-dots button[aria-selected='true']::after { background: var(--ink); }
+  .rev-ctas { display: flex; justify-content: center; gap: 32px; margin-top: 36px; flex-wrap: wrap; }
+</style>
+<script>
+  const qs = document.querySelectorAll<HTMLElement>('.rev-q');
+  const dots = document.querySelectorAll<HTMLButtonElement>('.rev-dots button');
+  let cur = 0; let timer: number | undefined;
+  const show = (i: number) => {
+    cur = i;
+    qs.forEach((q, j) => q.classList.toggle('is-on', j === i));
+    dots.forEach((d, j) => d.setAttribute('aria-selected', String(j === i)));
+  };
+  const start = () => { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => show((cur + 1) % qs.length), 6500); };
+  dots.forEach((d) => d.addEventListener('click', () => { window.clearInterval(timer); show(Number(d.dataset.i)); start(); }));
+  start();
+</script>

@@ -1,0 +1,300 @@
+---
+import Base from '../layouts/Base.astro';
+import Reviews from '../components/Reviews.astro';
+import Visit from '../components/Visit.astro';
+import { getCollection } from 'astro:content';
+import { categories } from '../content.config';
+import { shop, waLink } from '../data/shop';
+
+const posts = (await getCollection('ratgeber'))
+  .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.date - +a.data.date)
+  .slice(0, 3);
+
+const looks = [
+  { img: 'bb_h26_l25.jpg', title: 'Bluse mit Herzen und Cordshorts', tag: 'Baby' },
+  { img: 'bb_h26_l26.jpg', title: 'Rotes Strickkleid', tag: 'Baby' },
+  { img: 'fi_h26_l14.jpg', title: 'Cardigan mit Schleifen', tag: 'Mädchen' },
+  { img: 'ga_h26_l13.jpg', title: 'Strickjacke in Marine', tag: 'Jungen' },
+  { img: 'look_noel_bebe.jpg', title: 'Pullover mit Tannen', tag: 'Baby' },
+  { img: 'cat_pyj.jpg', title: 'Schlafanzug für die Feiertage', tag: 'Kinder' },
+];
+const ranges = [
+  { name: 'Baby und Neugeborene', meta: '0 bis 36 Monate', img: 'cat_pull.jpg', text: 'Bodys, Strampler, Schlafanzüge und die erste Ausstattung aus Baumwolle.' },
+  { name: 'Mädchen', meta: '2 bis 14 Jahre', img: 'cat_robe.jpg', text: 'Kleider, Strick, Ringelshirts und Unterwäsche für jeden Tag.' },
+  { name: 'Jungen', meta: '2 bis 14 Jahre', img: 'ga_h26_l13.jpg', text: 'Marinière, Strickjacken, Pyjamas und robuste Basics.' },
+  { name: 'Nachtwäsche für Damen', meta: 'Petit Bateau', img: 'cat_culottes.jpg', text: 'Weiche Baumwolle für erholsame Nächte, auch in der Stillzeit.' },
+];
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Traumland Regensburg',
+  url: 'https://www.traumland-regensburg.de/',
+  inLanguage: 'de-DE',
+};
+---
+<Base
+  title="Traumland Regensburg · Petit Bateau Fachgeschäft für Kinderwäsche in der Altstadt"
+  description="Kinderwäsche und Kindermode von Petit Bateau in der Regensburger Altstadt. Seit 30 Jahren persönliche Beratung für Baby, Kinder und Damen-Nachtwäsche. Fröhliche-Türken-Straße 3."
+  schema={[faq]}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <div class="hero-img"><img src="/images/cat_pyj.jpg" alt="Kind im Petit Bateau Schlafanzug" fetchpriority="high" /></div>
+      <div class="hero-img"><img src="/images/cat_robe.jpg" alt="Mädchen im Tüllkleid von Petit Bateau" /></div>
+    </div>
+    <div class="hero-card">
+      <p class="cap">{shop.street} · Regensburg</p>
+      <h1>Französische Kindermode, mitten in der Altstadt</h1>
+      <p class="hero-lead">Petit Bateau Fachgeschäft seit dreißig Jahren. Kommen Sie vorbei, wir nehmen uns Zeit für Sie.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="/termin">Beratung buchen</a>
+        <a class="btn btn-ghost" href={shop.mapsUrl} target="_blank" rel="noopener">Route planen</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap trust reveal">
+    <p class="cap">Petit Bateau Fachgeschäft</p>
+    <span aria-hidden="true">·</span>
+    <p class="cap">Seit 30 Jahren in der Altstadt</p>
+    <span aria-hidden="true">·</span>
+    <a class="cap link" href={shop.reviewsUrl} target="_blank" rel="noopener">5,0 von 5 bei Google</a>
+  </div>
+
+  <!-- BRIEF -->
+  <section class="wrap letter" id="ueber-uns">
+    <div class="letter-img reveal">
+      <div class="frame zoom"><img src="/images/cat_culottes.jpg" alt="Gestapelte Baumwollwäsche von Petit Bateau" loading="lazy" /></div>
+    </div>
+    <div class="letter-text">
+      <p class="cap reveal">Ein paar Worte vorab</p>
+      <h2 class="reveal reveal-d1">Liebe Eltern, liebe Großeltern,</h2>
+      <p class="reveal reveal-d2">Traumland gibt es seit dreißig Jahren in der Fröhliche-Türken-Straße. Manche Kundinnen kamen schon als Kind mit ihrer Mutter zu uns. Heute stehen sie mit dem eigenen Baby im Laden, und das freut uns mehr als jede neue Kollektion.</p>
+      <p class="reveal reveal-d2">Bei uns berät Sie ein Team aus Müttern und Großmüttern, die seit vielen Jahren mit Kinderwäsche arbeiten. Wir wissen, was ein Body nach unzähligen Wäschen aushalten muss. Und wir sagen ehrlich, wann die größere Größe klüger ist.</p>
+      <p class="reveal reveal-d3">Ich selbst bin Mutter von drei Kindern und führe Traumland mit ganzem Herzen. Petit Bateau begleitet uns dabei, weil diese Wäsche hält, was sie verspricht.</p>
+      <p class="reveal reveal-d3">Kommen Sie vorbei, auf einen Espresso und eine ehrliche Beratung.</p>
+      <p class="sign reveal reveal-d4">Petra Krenn <span class="cap">und das Traumland-Team</span></p>
+    </div>
+  </section>
+
+  <!-- GERADE IM LADEN -->
+  <section class="looks" aria-labelledby="looks-h">
+    <div class="wrap looks-head">
+      <div>
+        <p class="cap reveal">Herbst und Winter 2026</p>
+        <h2 id="looks-h" class="reveal reveal-d1">Gerade im Laden</h2>
+      </div>
+      <div class="looks-nav">
+        <button type="button" class="arrow" data-dir="-1" aria-label="Zurück">←</button>
+        <button type="button" class="arrow" data-dir="1" aria-label="Weiter">→</button>
+      </div>
+    </div>
+    <div class="looks-track" id="looks-track" tabindex="0" aria-label="Aktuelle Teile im Laden">
+      {looks.map((l, i) => (
+        <figure class={`look reveal reveal-d${(i % 4) + 1}`}>
+          <a href={waLink(`Hallo Traumland-Team, habt ihr „${l.title}“ in Größe … vorrätig?`)} target="_blank" rel="noopener" class="look-link">
+            <div class="zoom"><img src={`/images/${l.img}`} alt={l.title} loading="lazy" /></div>
+            <span class="look-ask">Größe anfragen</span>
+          </a>
+          <figcaption><span class="cap">{l.tag}</span>{l.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="wrap looks-note reveal">Alle Teile gibt es zum Anprobieren im Laden. Fragen Sie vorab per Nachricht nach Größe und Verfügbarkeit, wir legen es gern zurück.</p>
+  </section>
+
+  <!-- SORTIMENT -->
+  <section class="wrap range" id="sortiment">
+    <div class="range-list">
+      <p class="cap reveal">Im Laden</p>
+      <h2 class="reveal reveal-d1">Unser Sortiment</h2>
+      <ul>
+        {ranges.map((r, i) => (
+          <li class="reveal" data-img={`/images/${r.img}`}>
+            <button type="button" class={`range-item ${i === 0 ? 'is-active' : ''}`} data-i={i}>
+              <span class="range-name">{r.name}</span><span class="cap">{r.meta}</span>
+            </button>
+            <p class="range-text">{r.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="muted reveal" style="margin-top:28px">Petit Bateau ist das Herzstück, dazu kommen ausgesuchte weitere Marken.</p>
+    </div>
+    <div class="range-visual reveal reveal-d2">
+      {ranges.map((r, i) => <img src={`/images/${r.img}`} alt={r.name} class={i === 0 ? 'is-on' : ''} loading="lazy" />)}
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section class="service" id="service">
+    <div class="wrap">
+      <p class="cap reveal" style="color:var(--accent-light)">Was ein Fachgeschäft ausmacht</p>
+      <h2 class="reveal reveal-d1">Unser Service für Sie</h2>
+      <div class="service-grid">
+        <article class="reveal reveal-d1"><p class="cap num">01</p><h3>Erstausstattung mit Termin</h3><p>Eine halbe Stunde nur für Sie. Wir gehen gemeinsam durch, was ein Neugeborenes wirklich braucht und in welcher Größe.</p><a class="link-static" href="/termin">Termin anfragen</a></article>
+        <article class="reveal reveal-d2"><p class="cap num">02</p><h3>Geschenke, fertig verpackt</h3><p>Nennen Sie Anlass, Alter und Budget. Wir packen liebevoll ein, Sie holen in der Altstadt ab.</p><a class="link-static" href={waLink('Hallo Traumland-Team, ich suche ein Geschenk. Anlass: … Alter: … Budget: …')} target="_blank" rel="noopener">Geschenk anfragen</a></article>
+        <article class="reveal reveal-d3"><p class="cap num">03</p><h3>Geburtsliste im Laden</h3><p>Ihre Wünsche liegen bei uns bereit. Großeltern, Paten und Freunde kaufen passend ein, ohne doppelte Geschenke.</p><a class="link-static" href={`tel:${shop.phoneIntl}`}>Anrufen und anlegen</a></article>
+        <article class="reveal reveal-d4"><p class="cap num">04</p><h3>Ehrliche Größenberatung</h3><p>Petit Bateau misst in Zentimetern statt in Konfektionsgrößen. Wir zeigen Ihnen, was heute passt und im Frühjahr noch sitzt.</p><a class="link-static" href="/ratgeber/petit-bateau-groessen">Zum Größenratgeber</a></article>
+      </div>
+    </div>
+  </section>
+
+  <Reviews />
+
+  <!-- PETIT BATEAU TEASER -->
+  <section class="wrap pb reveal">
+    <div class="pb-in">
+      <div>
+        <p class="cap">Seit 1893 aus Troyes</p>
+        <h2>Alles über Petit Bateau</h2>
+        <p class="muted" style="margin-top:14px;max-width:560px">Herkunft, Baumwolle, Größen und Pflege: Die 20 häufigsten Fragen, die uns im Laden gestellt werden, beantwortet von unserem Team.</p>
+      </div>
+      <a class="btn btn-ghost" href="/petit-bateau">20 Fragen und Antworten</a>
+    </div>
+  </section>
+
+  <!-- RATGEBER -->
+  <section class="wrap journal">
+    <div class="journal-head">
+      <h2 class="reveal">Aus unserem Ratgeber</h2>
+      <a class="cap link-static reveal" href="/ratgeber">Alle 30 Beiträge</a>
+    </div>
+    <div class="journal-grid">
+      {posts.map((p, i) => (
+        <a href={`/ratgeber/${p.id}`} class={`jcard reveal reveal-d${i + 1}`}>
+          <div class="zoom"><img src={p.data.image} alt="" loading="lazy" /></div>
+          <p class={`cap cat cat-${p.data.category}`}>{categories[p.data.category]}</p>
+          <h3>{p.data.title}</h3>
+          <p class="jcard-ex">{p.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <Visit />
+</Base>
+
+<style>
+  .hero { position: relative; height: min(82vh, 760px); min-height: 560px; margin: 0 32px; overflow: hidden; }
+  .hero-media { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-img { overflow: hidden; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; animation: kb 18s var(--ease) both; }
+  .hero-img:nth-child(2) img { animation-delay: .3s; }
+  @keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .hero-card { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); background: var(--paper); padding: 44px 52px; text-align: center; width: min(600px, calc(100% - 40px)); animation: rise 1.2s .4s var(--ease) both; }
+  @keyframes rise { from { opacity: 0; transform: translate(-50%, 30px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .hero-card h1 { font-size: clamp(38px, 4.4vw, 56px); margin: 14px 0 0; }
+  .hero-lead { margin: 18px 0 28px; font-size: 18px; color: var(--ink-soft); }
+  .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .trust { display: flex; justify-content: center; align-items: center; gap: 18px; padding-top: 34px; padding-bottom: 34px; border-bottom: 1px solid var(--line); flex-wrap: wrap; text-align: center; }
+
+  .letter { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; padding-top: 110px; padding-bottom: 110px; align-items: center; }
+  .frame { border: 1px solid var(--line); padding: 14px; background: #fffdf8; }
+  .frame img { width: 100%; height: 520px; object-fit: cover; }
+  .letter-text h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 16px 0 28px; }
+  .letter-text p:not(.cap):not(.sign) { font-size: 20px; line-height: 1.8; color: #343a4d; margin-bottom: 18px; max-width: 640px; }
+  .sign { font-family: var(--serif); font-style: italic; font-size: 40px; margin-top: 26px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .sign .cap { font-style: normal; font-size: 11px; }
+
+  .looks { padding: 40px 0 100px; background: linear-gradient(var(--paper) 0 50%, var(--sand) 50%); }
+  .looks-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+  .looks-head h2 { font-size: clamp(36px, 3.6vw, 48px); margin-top: 10px; }
+  .looks-nav { display: flex; gap: 10px; }
+  .arrow { width: 52px; height: 52px; border: 1px solid var(--ink); background: transparent; font-size: 20px; cursor: pointer; transition: background .35s, color .35s; }
+  .arrow:hover { background: var(--ink); color: var(--paper); }
+  .looks-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 22%); gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; --pad: max(32px, calc((100vw - var(--wrap)) / 2 + 32px)); padding: 0 var(--pad); scroll-padding-inline: var(--pad); scrollbar-width: none; cursor: grab; }
+  .looks-track::-webkit-scrollbar { display: none; }
+  .look { margin: 0; scroll-snap-align: start; }
+  .look-link { display: block; position: relative; text-decoration: none; }
+  .look img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; }
+  .look-ask { position: absolute; left: 14px; right: 14px; bottom: 14px; background: var(--paper); text-align: center; padding: 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .look-link:hover .look-ask, .look-link:focus-visible .look-ask { opacity: 1; transform: none; }
+  .look figcaption { margin-top: 12px; font-size: 16px; display: flex; flex-direction: column; gap: 2px; }
+  .looks-note { margin-top: 28px; font-size: 16px; color: var(--ink-soft); }
+
+  .range { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-top: 120px; padding-bottom: 120px; align-items: center; }
+  .range h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 12px 0 36px; }
+  .range ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .range li { border-bottom: 1px solid var(--line); }
+  .range-item { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0; background: none; border: 0; cursor: pointer; color: var(--ink); text-align: left; }
+  .range-name { font-family: var(--serif); font-size: clamp(26px, 2.4vw, 34px); font-weight: 500; transition: transform .45s var(--ease), color .3s; }
+  .range-item:hover .range-name, .range-item.is-active .range-name { transform: translateX(12px); color: var(--accent); }
+  .range-text { max-height: 0; overflow: hidden; color: var(--ink-soft); transition: max-height .5s var(--ease), padding .5s var(--ease); font-size: 17px; }
+  .range-item.is-active + .range-text { max-height: 120px; padding-bottom: 20px; }
+  .range-visual { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); padding: 14px; background: #fffdf8; }
+  .range-visual img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
+  .range-visual img.is-on { opacity: 1; transform: none; }
+
+  .service { background: var(--ink); color: var(--paper); padding: 110px 0; }
+  .service h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 12px 0 56px; }
+  .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .service article { border-top: 1px solid rgba(255,255,255,.25); padding-top: 24px; display: flex; flex-direction: column; gap: 12px; transition: border-color .4s; }
+  .service article:hover { border-color: var(--accent-light); }
+  .service h3 { font-size: 28px; }
+  .service article p:not(.num) { color: #d3d6de; font-size: 17px; flex: 1; }
+  .num { color: var(--accent-light); }
+  .service a { color: var(--paper); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; align-self: flex-start; margin-top: 8px; }
+
+  .pb { padding-top: 90px; padding-bottom: 20px; }
+  .pb-in { border: 1px solid var(--ink); padding: 48px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; background: #fffdf8; }
+  .pb h2 { font-size: clamp(32px, 3vw, 42px); margin-top: 10px; }
+
+  .journal { padding-top: 90px; padding-bottom: 110px; }
+  .journal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+  .journal-head h2 { font-size: clamp(36px, 3.6vw, 48px); }
+  .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .jcard { text-decoration: none; display: flex; flex-direction: column; gap: 12px; }
+  .jcard img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .jcard .cat { margin-top: 10px; }
+  .jcard h3 { font-size: 28px; transition: color .3s; }
+  .jcard:hover h3 { color: var(--accent); }
+  .jcard-ex { font-size: 16px; color: var(--ink-soft); font-weight: 300; }
+
+  @media (max-width: 1020px) {
+    .letter, .range { grid-template-columns: 1fr; gap: 48px; }
+    .service-grid { grid-template-columns: 1fr 1fr; }
+    .journal-grid { grid-template-columns: 1fr; }
+    .range-visual { display: none; }
+    .range-text { max-height: none; padding-bottom: 18px; }
+  }
+  @media (max-width: 760px) {
+    .hero { margin: 0; height: auto; min-height: 0; }
+    .hero-media { position: relative; height: 380px; }
+    .hero-card { position: relative; left: auto; bottom: auto; transform: none; width: 100%; padding: 32px 20px; animation: none; }
+    .letter { padding-top: 70px; padding-bottom: 70px; }
+    .frame img { height: 360px; }
+    .service-grid { grid-template-columns: 1fr; }
+    .looks-track { grid-auto-columns: 74%; --pad: 20px; }
+    .pb-in { padding: 28px; }
+    .trust { flex-direction: column; gap: 10px; }
+    .trust span { display: none; }
+  }
+</style>
+
+<script>
+  // Karussell
+  const track = document.getElementById('looks-track');
+  document.querySelectorAll<HTMLButtonElement>('.arrow').forEach((b) =>
+    b.addEventListener('click', () => track?.scrollBy({ left: Number(b.dataset.dir) * (track.clientWidth * 0.6), behavior: 'smooth' })));
+  let down = false, startX = 0, startLeft = 0, moved = false;
+  track?.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft; track.style.scrollSnapType = 'none'; });
+  window.addEventListener('pointermove', (e) => { if (!down || !track) return; const dx = e.clientX - startX; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = startLeft - dx; });
+  window.addEventListener('pointerup', () => { if (!down || !track) return; down = false; track.style.scrollSnapType = ''; });
+  track?.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+  // Sortiment: Bild wechselt bei Hover
+  const items = document.querySelectorAll<HTMLButtonElement>('.range-item');
+  const imgs = document.querySelectorAll<HTMLImageElement>('.range-visual img');
+  const activate = (i: number) => {
+    items.forEach((it, j) => it.classList.toggle('is-active', i === j));
+    imgs.forEach((im, j) => im.classList.toggle('is-on', i === j));
+  };
+  items.forEach((it) => {
+    const i = Number(it.dataset.i);
+    it.addEventListener('mouseenter', () => activate(i));
+    it.addEventListener('focus', () => activate(i));
+    it.addEventListener('click', () => activate(i));
+  });
+</script>

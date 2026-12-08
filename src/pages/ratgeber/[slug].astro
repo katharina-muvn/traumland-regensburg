@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { categories } from '../../content.config';
+import { shop } from '../../data/shop';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('ratgeber');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const all = await getCollection('ratgeber');
+const related = all.filter((p) => p.id !== post.id && p.data.category === d.category).slice(0, 3);
+const more = related.length < 3 ? all.filter((p) => p.id !== post.id && !related.includes(p)).slice(0, 3 - related.length) : [];
+const relatedAll = [...related, ...more];
+const fmt = (x: Date) => x.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+const url = `https://www.traumland-regensburg.de/ratgeber/${post.id}`;
+const schema: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    image: new URL(d.image, Astro.site).toString(),
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    inLanguage: 'de-DE',
+    mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'Traumland Regensburg', url: 'https://www.traumland-regensburg.de/' },
+    publisher: { '@id': 'https://www.traumland-regensburg.de/#laden' },
+    about: { '@id': 'https://www.traumland-regensburg.de/#laden' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Start', item: 'https://www.traumland-regensburg.de/' },
+      { '@type': 'ListItem', position: 2, name: 'Ratgeber', item: 'https://www.traumland-regensburg.de/ratgeber' },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+if (d.faq.length) schema.push({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+const toc = headings.filter((h) => h.depth === 2);
+---
+<Base title={`${d.title} · Traumland Regensburg`} description={d.description} image={d.image} schema={schema} type="article">
+  <article class="wrap art">
+    <header class="art-head">
+      <p class="cap crumbs reveal"><a class="link" href="/">Start</a> / <a class="link" href="/ratgeber">Ratgeber</a> / <span class={`cat cat-${d.category}`}>{categories[d.category]}</span></p>
+      <h1 class="reveal reveal-d1">{d.title}</h1>
+      <div class="byline reveal reveal-d2">
+        <img src="/images/logo.png" alt="" width="56" height="35" />
+        <p><strong>Das Traumland-Team</strong><br /><span>Mütter und Großmütter mit langjähriger Erfahrung · Fachgeschäft seit 30 Jahren in Regensburg</span></p>
+      </div>
+      <p class="cap meta reveal reveal-d2">Aktualisiert am <time datetime={(d.updated ?? d.date).toISOString()}>{fmt(d.updated ?? d.date)}</time> · {d.minutes} Minuten</p>
+    </header>
+
+    <div class="art-grid">
+      <div class="art-main">
+        <div class="kurz reveal">
+          <p class="cap">Kurz gesagt</p>
+          <p>{d.kurz}</p>
+        </div>
+        <div class="prose">
+          <Content />
+        </div>
+
+        <aside class="incta">
+          <div>
+            <p class="cap">Traumland in der Regensburger Altstadt</p>
+            <p class="incta-h">Lieber persönlich beraten lassen?</p>
+            <p class="muted">Kommen Sie vorbei: {shop.street}, {shop.zip} {shop.city}. Mit Termin nehmen wir uns eine halbe Stunde nur für Sie.</p>
+          </div>
+          <div class="incta-btns">
+            <a class="btn btn-solid" href="/termin">Termin vereinbaren</a>
+            <a class="btn btn-ghost" href={`tel:${shop.phoneIntl}`}>Anrufen</a>
+          </div>
+        </aside>
+
+        {d.faq.length > 0 && (
+          <section class="art-faq">
+            <h2>Häufige Fragen</h2>
+            {d.faq.map((f) => (
+              <details class="acc">
+                <summary><h3>{f.q}</h3><span class="plus" aria-hidden="true"></span></summary>
+                <p class="acc-a">{f.a}</p>
+              </details>
+            ))}
+          </section>
+        )}
+      </div>
+
+      <aside class="art-side">
+        {toc.length > 1 && (
+          <nav class="toc" aria-label="Inhalt">
+            <p class="cap">Inhalt</p>
+            {toc.map((h) => <a class="link" href={`#${h.slug}`}>{h.text}</a>)}
+          </nav>
+        )}
+        <div class="side-card">
+          <p class="cap">Im Laden fragen</p>
+          <p class="side-h">Traumland Regensburg</p>
+          <p>{shop.street}<br />{shop.zip} {shop.city}</p>
+          <a class="btn btn-solid" href="/termin">Beratung buchen</a>
+          <a class="link-static cap" href="#" data-chat-toggle>Nachricht schreiben</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="wrap related">
+    <h2>Das könnte Sie auch interessieren</h2>
+    <div class="rel-grid">
+      {relatedAll.map((p) => (
+        <a href={`/ratgeber/${p.id}`} class="rel">
+          <span class={`cap cat cat-${p.data.category}`}>{categories[p.data.category]}</span>
+          <span class="rel-t">{p.data.title}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .art { padding-top: 64px; }
+  .art-head { max-width: 860px; }
+  .crumbs { color: var(--ink-soft); }
+  .crumbs .cat::before { display: none; }
+  .art-head h1 { font-size: clamp(38px, 4.4vw, 60px); margin: 20px 0 28px; font-weight: 600; }
+  .byline { display: flex; gap: 14px; align-items: center; }
+  .byline img { width: 56px; height: auto; padding: 6px; border: 1px solid var(--line); background: #fffdf8; }
+  .byline p { font-size: 15px; line-height: 1.5; }
+  .byline strong { font-weight: 500; }
+  .byline span { color: var(--ink-soft); font-weight: 300; }
+  .meta { margin-top: 18px; color: var(--ink-soft); }
+  .art-grid { display: grid; grid-template-columns: minmax(0, 760px) 300px; gap: 80px; margin-top: 48px; justify-content: space-between; }
+  .kurz { border: 1px solid var(--ink); background: #fffdf8; padding: 26px 30px; margin-bottom: 40px; }
+  .kurz p:not(.cap) { font-family: var(--serif); font-size: 24px; line-height: 1.45; margin-top: 10px; }
+  .incta { margin: 56px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 30px 0; display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .incta > div:first-child { flex: 1 1 360px; }
+  .incta-h { font-family: var(--serif); font-size: 30px; font-weight: 500; margin: 6px 0 8px; }
+  .incta .muted { font-size: 16px; }
+  .incta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .art-faq h2 { font-size: 36px; margin-bottom: 12px; }
+  .acc { border-bottom: 1px solid var(--line); }
+  .acc summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 18px 0; cursor: pointer; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc h3 { font-family: var(--sans); font-size: 18px; font-weight: 500; }
+  .acc summary:hover h3 { color: var(--accent); }
+  .plus { width: 16px; height: 16px; position: relative; flex: none; }
+  .plus::before, .plus::after { content: ''; position: absolute; background: var(--ink); left: 0; right: 0; top: 7.5px; height: 1px; transition: transform .35s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .acc[open] .plus::after { transform: rotate(0); }
+  .acc-a { padding-bottom: 20px; color: #343a4d; }
+  .art-side { position: relative; }
+    .toc { display: flex; flex-direction: column; gap: 10px; font-size: 15px; margin-bottom: 36px; border-top: 1px solid var(--ink); padding-top: 18px; }
+  .side-card { border: 1px solid var(--line); background: #fffdf8; padding: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; position: sticky; top: 120px; }
+  .side-h { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+  .related { padding-top: 90px; padding-bottom: 110px; }
+  .related h2 { font-size: 34px; margin-bottom: 24px; }
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .rel { border-top: 1px solid var(--ink); padding-top: 18px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
+  .rel-t { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.2; transition: color .3s; }
+  .rel:hover .rel-t { color: var(--accent); }
+  @media (max-width: 1020px) {
+    .art-grid { grid-template-columns: 1fr; gap: 0; }
+    .art-side { display: none; }
+    .rel-grid { grid-template-columns: 1fr; }
+  }
+</style>

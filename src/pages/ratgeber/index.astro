@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { categories } from '../../content.config';
+
+const posts = (await getCollection('ratgeber')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.date - +a.data.date);
+const featured = posts[0];
+const rest = posts.slice(1);
+const used = Object.keys(categories).filter((c) => posts.some((p) => p.data.category === c));
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Ratgeber von Traumland Regensburg',
+  hasPart: posts.map((p) => ({ '@type': 'Article', headline: p.data.title, url: `https://www.traumland-regensburg.de/ratgeber/${p.id}` })),
+}];
+---
+<Base
+  title="Ratgeber für Eltern in Regensburg · Baby, Erstausstattung, Pflege · Traumland"
+  description="Antworten aus 30 Jahren Fachgeschäft: Erstausstattung, Babygrößen, Petit Bateau, Waschen und Pflege, Tipps für junge Mütter in Regensburg. Vom Traumland-Team aus der Altstadt."
+  schema={schema}
+>
+  <section class="wrap rg-head">
+    <p class="cap reveal">Ratgeber aus dem Laden</p>
+    <h1 class="reveal reveal-d1">Was Eltern uns fragen, beantwortet von unserem Team</h1>
+    <p class="rg-lead reveal reveal-d2">Mütter und Großmütter mit vielen Jahren Erfahrung in Kinderwäsche schreiben hier auf, was wir im Laden jeden Tag erklären. Zu Größen, Erstausstattung, Pflege und dem Familienalltag in Regensburg.</p>
+  </section>
+
+  <section class="wrap rg-feat reveal">
+    <a href={`/ratgeber/${featured.id}`} class="feat">
+      <div class="feat-img zoom"><img src={featured.data.image} alt="" /></div>
+      <div class="feat-text">
+        <p class={`cap cat cat-${featured.data.category}`}>{categories[featured.data.category]} · Meistgelesen</p>
+        <h2>{featured.data.title}</h2>
+        <p class="feat-ex">{featured.data.kurz}</p>
+        <p class="cap rg-meta">{featured.data.minutes} Minuten Lesezeit</p>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap">
+    <div class="rg-filter reveal" role="toolbar" aria-label="Nach Thema filtern">
+      <button type="button" class="chip is-on" data-f="alle">Alle Themen</button>
+      {used.map((c) => <button type="button" class={`chip cat-${c}`} data-f={c}>{categories[c]}</button>)}
+    </div>
+    <ol class="rg-list" id="rg-list">
+      {rest.map((p) => (
+        <li data-c={p.data.category} class="reveal">
+          <a href={`/ratgeber/${p.id}`} class="row">
+            <span class={`cap cat cat-${p.data.category} row-cat`}>{categories[p.data.category]}</span>
+            <span class="row-main">
+              <span class="row-title">{p.data.title}</span>
+              <span class="row-ex">{p.data.description}</span>
+            </span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap rg-cta reveal">
+    <h2>Lieber persönlich fragen?</h2>
+    <p class="muted">Im Laden in der Fröhliche-Türken-Straße nehmen wir uns Zeit. Mit Termin ganz in Ruhe.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+      <a class="btn btn-solid" href="/termin">Beratungstermin</a>
+      <a class="btn btn-ghost" href="#" data-chat-toggle>Nachricht schreiben</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .rg-head { padding-top: 90px; padding-bottom: 50px; text-align: center; max-width: 980px; }
+  .rg-head h1 { font-size: clamp(40px, 4.6vw, 62px); margin: 16px 0 24px; }
+  .rg-lead { font-size: 19px; color: var(--ink-soft); max-width: 720px; margin: 0 auto; font-weight: 300; }
+  .rg-feat { padding-bottom: 70px; }
+  .feat { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; text-decoration: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 40px 0; }
+  .feat-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .feat h2 { font-size: clamp(34px, 3.4vw, 48px); margin: 16px 0; transition: color .3s; }
+  .feat:hover h2 { color: var(--accent); }
+  .feat-ex { font-size: 18px; color: var(--ink-soft); font-weight: 300; }
+  .rg-meta { margin-top: 20px; color: var(--ink-soft); }
+  .rg-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .chip { border: 1px solid var(--line); background: transparent; padding: 10px 16px; min-height: 44px; font: 500 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--c, var(--ink)); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+  .chip:hover { border-color: var(--c, var(--ink)); }
+  .chip.is-on { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: var(--paper); }
+  .rg-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .rg-list li[hidden] { display: none; }
+  .row { display: grid; grid-template-columns: 220px 1fr 40px; gap: 32px; align-items: baseline; padding: 30px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .4s var(--ease), padding .4s var(--ease); }
+  .row:hover { background: #fffdf8; padding-left: 18px; padding-right: 18px; }
+  .row-main { display: flex; flex-direction: column; gap: 8px; }
+  .row-title { font-family: var(--serif); font-size: clamp(26px, 2.4vw, 32px); font-weight: 600; line-height: 1.15; }
+  .row-ex { font-size: 16px; font-weight: 300; color: var(--ink-soft); max-width: 720px; }
+  .row-arrow { font-size: 22px; transition: transform .4s var(--ease); }
+  .row:hover .row-arrow { transform: translateX(6px); }
+  .rg-cta { text-align: center; padding-top: 100px; padding-bottom: 110px; }
+  .rg-cta h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 10px; }
+  @media (max-width: 900px) {
+    .feat { grid-template-columns: 1fr; gap: 24px; }
+    .row { grid-template-columns: 1fr; gap: 10px; }
+    .row-arrow { display: none; }
+    .rg-head { padding-top: 56px; }
+  }
+</style>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const rows = document.querySelectorAll<HTMLLIElement>('#rg-list li');
+  chips.forEach((c) => c.addEventListener('click', () => {
+    chips.forEach((x) => x.classList.toggle('is-on', x === c));
+    const f = c.dataset.f;
+    rows.forEach((r) => { r.hidden = !(f === 'alle' || r.dataset.c === f); if (!r.hidden) r.classList.add('is-in'); });
+  }));
+</script>

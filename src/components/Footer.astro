@@ -1,0 +1,47 @@
+---
+import { shop, dayNames } from '../data/shop';
+const order = [1, 2, 3, 4, 5, 6, 0];
+---
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div>
+      <img src="/images/logo.png" alt="Traumland" width="640" height="406" style="height:84px;width:auto;filter:brightness(0) invert(1);opacity:.92" />
+      <p style="margin-top:20px;max-width:320px" class="ftr-muted">Fachgeschäft für Kinderwäsche und Kindermode von Petit Bateau in der Regensburger Altstadt. Seit 30 Jahren.</p>
+    </div>
+    <div>
+      <p class="cap ftr-h">Besuch</p>
+      <p>{shop.street}<br />{shop.zip} {shop.city}</p>
+      <p style="margin-top:10px"><a class="link-static" href={`tel:${shop.phoneIntl}`}>{shop.phone}</a></p>
+      <p style="margin-top:10px"><a class="link-static" href={shop.mapsUrl} target="_blank" rel="noopener">Route planen</a></p>
+    </div>
+    <div>
+      <p class="cap ftr-h">Öffnungszeiten</p>
+      {shop.hours ? order.map((d) => (
+        <p class="ftr-row"><span>{dayNames[d]}</span><span>{shop.hours![d]?.map(([o, c]) => `${o}–${c}`).join(', ') || 'geschlossen'}</span></p>
+      )) : <p class="ftr-muted">Aktuelle Zeiten gern telefonisch unter {shop.phone}.</p>}
+    </div>
+    <div>
+      <p class="cap ftr-h">Traumland</p>
+      <p><a class="link" href="/ratgeber">Ratgeber</a></p>
+      <p><a class="link" href="/petit-bateau">Petit Bateau FAQ</a></p>
+      <p><a class="link" href="/termin">Beratungstermin</a></p>
+      <p><a class="link" href={shop.instagram} target="_blank" rel="noopener">Instagram</a></p>
+      <p><a class="link" href={shop.facebook} target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </div>
+  <div class="wrap ftr-bottom">
+    <span class="cap">© {new Date().getFullYear()} Kinderwäsche Traumland · Inhaberin {shop.owner}</span>
+    <span class="cap" style="display:flex;gap:22px"><a class="link" href="/impressum">Impressum</a><a class="link" href="/datenschutz">Datenschutz</a></span>
+  </div>
+</footer>
+<style>
+  .ftr { background: var(--ink); color: var(--paper); padding: 80px 0 40px; margin-top: 0; }
+  .ftr-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: 48px; }
+  .ftr-h { color: var(--accent-light); margin-bottom: 16px; }
+  .ftr-muted { color: #c7cbd6; }
+  .ftr p { font-size: 16px; }
+  .ftr-row { display: flex; justify-content: space-between; gap: 16px; max-width: 280px; }
+  .ftr-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.15); }
+  @media (max-width: 900px) { .ftr-grid { grid-template-columns: 1fr 1fr; } .ftr { padding-bottom: 110px; } }
+  @media (max-width: 560px) { .ftr-grid { grid-template-columns: 1fr; } }
+</style>

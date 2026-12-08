@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { shop } from '../data/shop';
+---
+<Base title="Datenschutz · Traumland Regensburg" description="Datenschutzerklärung von Kinderwäsche Traumland Regensburg.">
+  <section class="wrap legal">
+    <h1>Datenschutzerklärung</h1>
+    <h2>1. Verantwortliche</h2>
+    <p>Kinderwäsche Traumland, Inhaberin {shop.owner}, {shop.street}, {shop.zip} {shop.city}, Telefon {shop.phone}, E-Mail {shop.email}.</p>
+    <h2>2. Grundsätze</h2>
+    <p>Diese Website setzt keine Cookies zu Werbe- oder Analysezwecken und bindet keine Tracking-Dienste ein. Schriften werden von unserem eigenen Server geladen, nicht von Google.</p>
+    <h2>3. Hosting und Server-Logfiles</h2>
+    <p>Die Website wird bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser), um die Seite auszuliefern und ihre Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Vercel ist unter dem EU-US Data Privacy Framework zertifiziert; mit Vercel besteht ein Auftragsverarbeitungsvertrag.</p>
+    <h2>4. Google Maps</h2>
+    <p>Auf der Startseite können Sie eine Karte von Google Maps (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) anzeigen. Die Karte wird erst geladen, wenn Sie auf „Karte anzeigen“ klicken. Erst dann werden Daten wie Ihre IP-Adresse an Google übertragen, möglicherweise auch in die USA. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO durch den Klick. Links zu Google Maps und Google-Bewertungen öffnen die Dienste von Google in einem neuen Fenster.</p>
+    <h2>5. Kontakt per WhatsApp, Telefon oder E-Mail</h2>
+    <p>Über die Schaltflächen „Nachricht schreiben“ und das Terminformular öffnen Sie WhatsApp (WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland) mit einer vorbereiteten Nachricht. Auf unserer Website werden dabei keine Formulardaten gespeichert. Erst wenn Sie die Nachricht in WhatsApp absenden, erhalten wir sie. Für die Verarbeitung durch WhatsApp gelten dessen Datenschutzbestimmungen. Wenn Sie uns anrufen oder schreiben, verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage, etwa zur Vereinbarung eines Termins (Art. 6 Abs. 1 lit. b DSGVO), und löschen sie, sobald sie nicht mehr erforderlich sind.</p>
+    <h2>6. Ihre Rechte</h2>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Sie können sich bei einer Aufsichtsbehörde beschweren, für Bayern beim Bayerischen Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach.</p>
+    <p style="margin-top:28px;font-size:14px">Stand: Dezember 2026</p>
+  </section>
+</Base>
+<style>
+  .legal { max-width: 820px; padding-top: 80px; padding-bottom: 120px; }
+  .legal h1 { font-size: 52px; margin-bottom: 32px; }
+  .legal h2 { font-size: 26px; margin: 36px 0 10px; }
+  .legal p { color: #343a4d; }
+</style>

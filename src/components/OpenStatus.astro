@@ -1,0 +1,24 @@
+---
+import { shop } from '../data/shop';
+---
+{shop.hours ? (
+  <span class="open-status" data-hours={JSON.stringify(shop.hours)}>Telefon {shop.phone}</span>
+) : (
+  <a class="link" href={`tel:${shop.phoneIntl}`}>Telefon {shop.phone}</a>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.open-status').forEach((el) => {
+    const hours = JSON.parse(el.dataset.hours || '{}');
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Berlin' }));
+    const day = now.getDay();
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const toM = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+    const slots: [string, string][] = hours[day] || [];
+    const current = slots.find(([o, c]) => mins >= toM(o) && mins < toM(c));
+    const next = slots.find(([o]) => mins < toM(o));
+    if (current) el.innerHTML = `<span style="color:#3d7a52">●</span> Heute geöffnet bis ${current[1]} Uhr`;
+    else if (next) el.textContent = `Heute ab ${next[0]} Uhr geöffnet`;
+    else el.textContent = 'Gerade geschlossen';
+  });
+</script>

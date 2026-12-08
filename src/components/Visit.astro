@@ -1,0 +1,61 @@
+---
+import { shop, dayNames } from '../data/shop';
+const order = [1, 2, 3, 4, 5, 6, 0];
+const embed = `https://www.google.com/maps?q=${encodeURIComponent(shop.name + ', ' + shop.street + ', ' + shop.zip + ' ' + shop.city)}&output=embed`;
+---
+<section class="visit" id="besuch">
+  <div class="wrap visit-grid">
+    <div class="reveal">
+      <p class="cap">Besuch</p>
+      <h2>Sie finden uns in der Altstadt</h2>
+      <p class="visit-addr">Traumland Kinderwäsche<br />{shop.street}<br />{shop.zip} {shop.city}</p>
+      <p class="visit-hint">Mitten in der Altstadt, wenige Gehminuten vom Parkhaus Petersweg. Kinderwagen sind herzlich willkommen.</p>
+      <div class="visit-ctas">
+        <a class="btn btn-solid" href={`tel:${shop.phoneIntl}`}>{shop.phone} anrufen</a>
+        <a class="btn btn-ghost" href={shop.mapsUrl} target="_blank" rel="noopener">Route planen</a>
+      </div>
+    </div>
+    <div class="reveal reveal-d1">
+      <p class="cap" style="margin-bottom:14px">Öffnungszeiten</p>
+      {shop.hours ? (
+        <div class="hours">
+          {order.map((d) => (
+            <p class="hrow"><span>{dayNames[d]}</span><span class="lead"></span><span>{shop.hours![d]?.map(([o, c]) => `${o}–${c}`).join(' · ') || 'geschlossen'}</span></p>
+          ))}
+        </div>
+      ) : (
+        <p class="muted">Unsere aktuellen Öffnungszeiten nennen wir Ihnen gern telefonisch unter <a class="link-static" href={`tel:${shop.phoneIntl}`}>{shop.phone}</a>. Für eine Beratung in Ruhe vereinbaren Sie am besten einen Termin.</p>
+      )}
+      <a class="link-static cap" href="/termin" style="display:inline-block;margin-top:24px">Beratungstermin vereinbaren</a>
+    </div>
+    <div class="map reveal reveal-d2" id="map" data-src={embed}>
+      <p>Die Karte von Google Maps wird erst nach Ihrem Klick geladen. Dabei werden Daten an Google übertragen.</p>
+      <button type="button" class="btn btn-ghost" id="map-load">Karte anzeigen</button>
+    </div>
+  </div>
+</section>
+<style>
+  .visit { background: var(--sand); padding: 110px 0; }
+  .visit-grid { display: grid; grid-template-columns: 1.1fr .9fr 1.2fr; gap: 56px; align-items: start; }
+  .visit h2 { font-size: clamp(34px, 3.2vw, 44px); margin: 12px 0 24px; }
+  .visit-addr { font-size: 20px; line-height: 1.7; }
+  .visit-hint { font-size: 16px; color: var(--ink-soft); margin-top: 16px; max-width: 420px; }
+  .visit-ctas { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .hrow { display: flex; align-items: baseline; font-size: 17px; margin-bottom: 8px; }
+  .lead { flex: 1; border-bottom: 1px dotted #9c9384; margin: 0 10px; transform: translateY(-5px); }
+  .map { min-height: 380px; background: var(--sand-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 28px; font-size: 16px; position: relative; }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 1020px) { .visit-grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  document.getElementById('map-load')?.addEventListener('click', () => {
+    const m = document.getElementById('map');
+    if (!m) return;
+    const f = document.createElement('iframe');
+    f.src = m.dataset.src || '';
+    f.title = 'Karte: Traumland in der Regensburger Altstadt';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    m.replaceChildren(f);
+  });
+</script>
