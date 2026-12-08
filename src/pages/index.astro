@@ -90,7 +90,7 @@ const faq = {
         <button type="button" class="arrow" data-dir="1" aria-label="Weiter">→</button>
       </div>
     </div>
-    <div class="looks-track" id="looks-track" tabindex="0" aria-label="Aktuelle Teile im Laden">
+    <div class="looks-track" id="looks-track" tabindex="0" role="region" aria-label="Sortiment für jeden Anlass, seitlich scrollbar">
       {looks.map((l, i) => (
         <figure class={`look reveal reveal-d${(i % 4) + 1}`}>
           <a href={waLink(`Hallo Traumland-Team, ich interessiere mich für: ${l.tag}. Alter bzw. Größe: …`)} target="_blank" rel="noopener" class="look-link">
@@ -234,6 +234,7 @@ const faq = {
   .look img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: cover; }
   .look-ask { position: absolute; left: 14px; right: 14px; bottom: 14px; background: var(--paper); text-align: center; padding: 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
   .look-link:hover .look-ask, .look-link:focus-visible .look-ask { opacity: 1; transform: none; }
+  @media (hover: none) { .look-ask { opacity: 1; transform: none; } }
   .look figcaption { margin-top: 12px; font-size: 16px; display: flex; flex-direction: column; gap: 2px; }
   .looks-note { margin-top: 28px; font-size: 16px; color: var(--ink-soft); }
 
@@ -287,7 +288,7 @@ const faq = {
   .jcard .cat { margin-top: 10px; }
   .jcard h3 { font-size: 28px; transition: color .3s; }
   .jcard:hover h3 { color: var(--accent); }
-  .jcard-ex { font-size: 16px; color: var(--ink-soft); font-weight: 300; }
+  .jcard-ex { font-size: 17px; color: var(--ink-soft); }
 
   @media (max-width: 1020px) {
     .letter, .range { grid-template-columns: 1fr; gap: 48px; }

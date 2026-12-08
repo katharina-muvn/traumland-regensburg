@@ -8,7 +8,7 @@ const options = [
 ];
 ---
 <div class="chat" id="chat">
-  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Nachricht an Traumland" aria-hidden="true">
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Nachricht an Traumland" aria-hidden="true" inert>
     <div class="chat-head">
       <p class="chat-title">Nachricht an Traumland</p>
       <p class="chat-sub">Wir antworten in der Regel am selben Tag.</p>
@@ -34,12 +34,12 @@ const options = [
   .chat.is-open .chat-panel { opacity: 1; transform: none; pointer-events: auto; }
   .chat-head { padding: 18px 20px; border-bottom: 1px solid var(--line); }
   .chat-title { font-family: var(--serif); font-size: 24px; font-weight: 500; }
-  .chat-sub { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+  .chat-sub { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
   .chat-body { padding: 16px 20px 18px; display: flex; flex-direction: column; }
   .chat-bubble { background: var(--sand); padding: 12px 14px; font-size: 15px; margin-bottom: 8px; align-self: flex-start; }
   .chat-opt { display: flex; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--sand-dark); text-decoration: none; font-size: 15px; transition: padding .3s var(--ease), color .3s; }
   .chat-opt:hover { padding-left: 6px; color: var(--accent); }
-  .chat-note { font-size: 12px; color: var(--ink-soft); margin-top: 12px; }
+  .chat-note { font-size: 14px; color: var(--ink-soft); margin-top: 12px; }
   @media (max-width: 760px) { .chat { right: 12px; bottom: 84px; } .chat-btn { display: none; } .chat-panel { width: calc(100vw - 24px); max-width: 360px; } }
 </style>
 <script>
@@ -49,6 +49,8 @@ const options = [
     const o = open ?? !chat?.classList.contains('is-open');
     chat?.classList.toggle('is-open', o);
     panel?.setAttribute('aria-hidden', String(!o));
+    if (o) { panel?.removeAttribute('inert'); (panel?.querySelector('a') as HTMLElement | null)?.focus(); }
+    else { panel?.setAttribute('inert', ''); }
     document.querySelectorAll('[data-chat-toggle], #chat-btn').forEach((b) => b.setAttribute('aria-expanded', String(o)));
   };
   document.getElementById('chat-btn')?.addEventListener('click', () => toggle());
