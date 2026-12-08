@@ -15,9 +15,10 @@ const options = [
     </div>
     <div class="chat-body">
       <p class="chat-bubble">Hallo! Wobei dürfen wir helfen?</p>
-      {options.map((o) => (
+      {options.slice(0, 3).map((o) => (
         <a class="chat-opt" href={waLink(o.text)} target="_blank" rel="noopener">{o.label}<span aria-hidden="true">→</span></a>
       ))}
+      <a class="chat-opt" href="/termin">Beratungstermin anfragen<span aria-hidden="true">→</span></a>
       <p class="chat-note">Öffnet WhatsApp. Lieber telefonieren? 0941 51049</p>
     </div>
   </div>
