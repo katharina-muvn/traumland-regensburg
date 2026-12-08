@@ -35,6 +35,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
+html, body { overflow-x: clip; }
+h1, h2, h3 { overflow-wrap: break-word; }
+.legal h1, .legal h2 { hyphens: auto; }
+input, select, textarea { max-width: 100%; min-width: 0; }
 a { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.12; margin: 0; }
 p { margin: 0; }

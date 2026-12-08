@@ -56,16 +56,18 @@ import { shop } from '../../data/shop';
   </section>
 </Base>
 <style>
-  .tp { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; padding-top: 90px; padding-bottom: 120px; align-items: start; }
+  .tp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; padding-top: 90px; padding-bottom: 120px; align-items: start; }
   .tp h1 { font-size: clamp(40px, 4.2vw, 58px); margin: 14px 0 26px; }
   .tp-text p:not(.cap) { font-size: 19px; color: #343a4d; margin-bottom: 16px; max-width: 560px; }
   .tp-list { margin: 26px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .tp-list li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
   .tp-form { border: 1px solid var(--ink); background: #fffdf8; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
-  .tp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tp-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .tp-form .field { min-width: 0; }
   .tp-note { font-size: 15px; color: var(--ink-soft); }
   .tp-status { font-size: 17px; font-weight: 500; color: #2f4d37; min-height: 1em; }
-  @media (max-width: 900px) { .tp { grid-template-columns: 1fr; gap: 48px; padding-top: 56px; } .tp-form { padding: 24px; } }
+  @media (max-width: 560px) { .tp-row { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) { .tp { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 56px; } .tp-form { padding: 24px; } }
 </style>
 <script>
   const form = document.getElementById('termin-form') as HTMLFormElement | null;

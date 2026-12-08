@@ -115,7 +115,7 @@ const faq = {
             <button type="button" class={`range-item ${i === 0 ? 'is-active' : ''}`} data-i={i}>
               <span class="range-name">{r.name}</span><span class="cap">{r.meta}</span>
             </button>
-            <p class="range-text">{r.text}</p>
+            <div class="range-text"><img class="range-thumb" src={`/images/${r.img}`} alt="" loading="lazy" /><p>{r.text}</p></div>
           </li>
         ))}
       </ul>
@@ -247,6 +247,7 @@ const faq = {
   .range-item:hover .range-name, .range-item.is-active .range-name { transform: translateX(12px); color: var(--accent); }
   .range-text { max-height: 0; overflow: hidden; color: var(--ink-soft); transition: max-height .5s var(--ease), padding .5s var(--ease); font-size: 17px; }
   .range-item.is-active + .range-text { max-height: 120px; padding-bottom: 20px; }
+  .range-thumb { display: none; }
   .range-visual { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); padding: 14px; background: #fffdf8; }
   .range-visual img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
   .range-visual img.is-on { opacity: 1; transform: none; }
@@ -295,7 +296,9 @@ const faq = {
     .service-grid { grid-template-columns: 1fr 1fr; }
     .journal-grid { grid-template-columns: 1fr; }
     .range-visual { display: none; }
-    .range-text { max-height: none; padding-bottom: 18px; }
+    .range-text { max-height: none; padding-bottom: 20px; display: flex; gap: 16px; align-items: center; }
+    .range-thumb { display: block; width: 96px; height: 96px; object-fit: cover; flex: none; }
+    .range-item:hover .range-name, .range-item.is-active .range-name { transform: none; color: var(--ink); }
   }
   @media (max-width: 760px) {
     .hero { margin: 0; height: auto; min-height: 0; }
@@ -305,6 +308,7 @@ const faq = {
     .frame img { height: 360px; }
     .service-grid { grid-template-columns: 1fr; }
     .looks-track { grid-auto-columns: 74%; --pad: 20px; }
+    .looks-nav { display: none; }
     .pb-in { padding: 28px; }
     .trust { flex-direction: column; gap: 10px; }
     .trust span { display: none; }
