@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { shop } from '../../data/shop';
+---
+<Base title="Anmeldung bestätigt · Newsletter Traumland Regensburg" description="Danke, Ihre Anmeldung zum Traumland-Newsletter ist bestätigt." noindex={true}>
+  <section class="wrap ok">
+    <img src="/illu/herz.svg" alt="" width="110" height="110" />
+    <p class="cap">Anmeldung bestätigt</p>
+    <h1>Schön, dass Sie dabei sind!</h1>
+    <p>Ab jetzt kommt einmal im Monat Post aus dem Traumland. Bis dahin finden Sie uns in der {shop.street} und auf Instagram.</p>
+    <div class="ok-btns">
+      <a class="btn btn-solid" href={shop.instagram} target="_blank" rel="noopener">Traumland auf Instagram</a>
+      <a class="btn btn-ghost" href="/ratgeber">Zum Ratgeber</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .ok { max-width: 720px; text-align: center; padding-top: 100px; padding-bottom: 140px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .ok h1 { font-size: clamp(38px, 4vw, 56px); }
+  .ok p:not(.cap) { font-size: 19px; color: #343a4d; }
+  .ok-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+</style>

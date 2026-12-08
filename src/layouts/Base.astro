@@ -12,8 +12,9 @@ interface Props {
   image?: string;
   schema?: object[];
   type?: 'website' | 'article';
+  noindex?: boolean;
 }
-const { title, description, image = '/images/cat_robe.jpg', schema = [], type = 'website' } = Astro.props;
+const { title, description, image = '/images/cat_robe.jpg', schema = [], type = 'website', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const ogImage = new URL(image, Astro.site).toString();
 
@@ -55,6 +56,7 @@ const allSchema = [localBusiness, ...schema];
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="canonical" href={canonical} />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

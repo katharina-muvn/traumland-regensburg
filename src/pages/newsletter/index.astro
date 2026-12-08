@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import { shop } from '../../data/shop';
+---
+<Base
+  title="Newsletter von Traumland Regensburg · Neues aus dem Laden"
+  description="Einmal im Monat Post aus dem Traumland: neue Ware, Aktionen im Laden, Termine in Regensburg und ein Tipp aus unserem Ratgeber. Mit Bestätigung per E-Mail, jederzeit abbestellbar."
+>
+  <section class="wrap nl">
+    <div class="nl-text">
+      <p class="cap reveal">Post aus dem Traumland</p>
+      <h1 class="reveal reveal-d1">Einmal im Monat Neues aus dem Laden</h1>
+      <p class="reveal reveal-d2">Was frisch eingetroffen ist, wann es bei uns eine Aktion gibt und was in Regensburg für Familien ansteht. Dazu ein Tipp aus unserem Ratgeber. Kurz, persönlich und höchstens einmal im Monat.</p>
+      <ul class="nl-list reveal reveal-d3">
+        <li><img src="/illu/geschenk.svg" alt="" width="44" height="44" />Neue Ware und Geschenkideen zuerst</li>
+        <li><img src="/illu/stern.svg" alt="" width="44" height="44" />Aktionen und besondere Tage im Laden</li>
+        <li><img src="/illu/dom.svg" alt="" width="44" height="44" />Termine für Familien in Regensburg</li>
+        <li><img src="/illu/lupe.svg" alt="" width="44" height="44" />Ein Tipp aus unserem Ratgeber</li>
+      </ul>
+    </div>
+    <div class="nl-box reveal reveal-d2">
+      <form id="nl-form" class="nl-form" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+        <label class="field">Vorname (optional)<input name="vorname" type="text" autocomplete="given-name" /></label>
+        <label class="field">E-Mail<input name="email" type="email" autocomplete="email" required /></label>
+        <label class="nl-check">
+          <input type="checkbox" name="einwilligung" required />
+          <span>Ja, ich möchte den Newsletter von Traumland Regensburg per E-Mail erhalten. Ich kann ihn jederzeit über den Link in jeder Ausgabe abbestellen. Mehr im <a class="link-static" href="/datenschutz#newsletter">Datenschutz</a>.</span>
+        </label>
+        <button class="btn btn-solid" type="submit" id="nl-submit">Anmelden</button>
+        <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
+        <p class="nl-note">Nach dem Absenden bekommen Sie eine E-Mail mit einem Bestätigungslink. Erst wenn Sie darauf klicken, sind Sie angemeldet.</p>
+      </form>
+      <div class="nl-done" id="nl-done" hidden tabindex="-1">
+        <img src="/illu/herz.svg" alt="" width="88" height="88" />
+        <p class="cap">Fast geschafft</p>
+        <h2>Bitte schauen Sie in Ihr Postfach</h2>
+        <p>Wir haben Ihnen eine E-Mail geschickt. Klicken Sie dort auf den Bestätigungslink, dann sind Sie dabei. Keine Mail da? Schauen Sie auch im Spam-Ordner nach.</p>
+        <div class="nl-insta">
+          <p><strong>Folgen Sie uns schon auf Instagram?</strong><br />Dort zeigen wir zwischen den Ausgaben, was neu im Laden ist.</p>
+          <a class="btn btn-solid" href={shop.instagram} target="_blank" rel="noopener">Traumland auf Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; padding-top: 90px; padding-bottom: 120px; align-items: start; }
+  .nl h1 { font-size: clamp(38px, 4.2vw, 58px); margin: 14px 0 24px; }
+  .nl-text > p:not(.cap) { font-size: 19px; color: #343a4d; max-width: 560px; }
+  .nl-list { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .nl-list li { display: flex; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .nl-list img { background: #efe7cf; padding: 4px; }
+  .nl-form, .nl-done { border: 1px solid var(--ink); background: #fffdf8; padding: 40px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 120px; }
+  .nl-done[hidden], .nl-form[hidden] { display: none; }
+  .nl-done { align-items: flex-start; }
+  .nl-done h2 { font-size: clamp(30px, 3vw, 42px); }
+  .nl-done p { font-size: 18px; color: #343a4d; }
+  .nl-check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; cursor: pointer; }
+  .nl-check input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--ink); }
+  .nl-status { font-weight: 500; min-height: 1em; color: #5e2f44; }
+  .nl-note { font-size: 14px; color: var(--ink-soft); }
+  .nl-insta { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; width: 100%; }
+  @media (max-width: 900px) { .nl { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-top: 56px; } .nl-form, .nl-done { padding: 24px; } }
+</style>
+<script>
+  const form = document.getElementById('nl-form') as HTMLFormElement | null;
+  const status = document.getElementById('nl-status');
+  const btn = document.getElementById('nl-submit') as HTMLButtonElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const fd = new FormData(form);
+    if (btn) { btn.disabled = true; btn.textContent = 'Wird gesendet …'; }
+    if (status) status.textContent = '';
+    try {
+      const res = await fetch('/api/newsletter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: fd.get('email'), vorname: fd.get('vorname'), einwilligung: fd.get('einwilligung') === 'on', _honey: fd.get('_honey') }) });
+      const j = await res.json().catch(() => ({}));
+      if (res.ok && j.ok) {
+        form.hidden = true;
+        const d = document.getElementById('nl-done'); if (d) { d.hidden = false; d.focus(); d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      } else if (j.error === 'not_configured') {
+        if (status) status.textContent = 'Die Anmeldung wird gerade eingerichtet und ist in wenigen Tagen möglich. Danke für Ihre Geduld!';
+      } else throw new Error();
+    } catch {
+      if (status) status.textContent = 'Das hat leider nicht geklappt. Bitte versuchen Sie es später noch einmal.';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Anmelden'; }
+    }
+  });
+</script>
