@@ -19,26 +19,23 @@ import { shop } from '../../data/shop';
       </ul>
       <p class="reveal reveal-d3" style="margin-top:28px">Lieber direkt sprechen? <a class="link-static" href={`tel:${shop.phoneIntl}`}>{shop.phone}</a></p>
     </div>
-    <form class="tp-form reveal reveal-d2" id="termin-form" action={`https://formsubmit.co/${shop.email}`} method="POST">
-      <input type="hidden" name="_subject" value="Neue Terminanfrage über die Website" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_next" value="https://www.traumland-regensburg.de/termin/danke" />
+    <div class="tp-box reveal reveal-d2">
+    <form class="tp-form" id="termin-form" action="/api/anfrage" method="POST" data-wa={shop.whatsapp}>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
-      <label class="field">Anlass
+      <label class="field">Worum geht es?
         <select name="Anlass" required>
           <option>Erstausstattung</option>
           <option>Geschenk zur Geburt</option>
           <option>Taufe</option>
           <option>Größenberatung</option>
           <option>Geburtsliste anlegen</option>
-          <option>Etwas anderes</option>
+          <option>Andere Frage oder Anfrage</option>
         </select>
       </label>
       <div class="tp-row">
-        <label class="field">Wunschtag<input name="Wunschtag" type="date" required /></label>
-        <label class="field">Tageszeit
-          <select name="Tageszeit"><option>vormittags</option><option>mittags</option><option>nachmittags</option><option>egal</option></select>
+        <label class="field">Wunschtag (optional)<input name="Wunschtag" type="date" /></label>
+        <label class="field">Tageszeit (optional)
+          <select name="Tageszeit"><option value="">bin flexibel</option><option>vormittags</option><option>mittags</option><option>nachmittags</option></select>
         </label>
       </div>
       <label class="field">Ihr Name<input name="name" type="text" autocomplete="name" required /></label>
@@ -48,11 +45,30 @@ import { shop } from '../../data/shop';
       </div>
       <label class="field">Alter des Kindes oder Geburtstermin (optional)<input name="Kind" type="text" placeholder="z. B. Geburt im März" /></label>
       <label class="field">Nachricht (optional)<textarea name="Nachricht" rows="3"></textarea></label>
-      <button class="btn btn-solid" type="submit" id="termin-submit">Terminanfrage senden</button>
+      <button class="btn btn-solid" type="submit" id="termin-submit">Anfrage senden</button>
       <p class="tp-status" id="termin-status" role="status" aria-live="polite"></p>
       <p class="tp-note">Wir melden uns persönlich per E-Mail oder Telefon, in der Regel binnen 24 Stunden. Eilig? Dann rufen Sie uns gerne an: 0941 51049. Ihre Angaben verwenden wir nur für Ihre Anfrage, mehr dazu im <a class="link-static" href="/datenschutz">Datenschutz</a>.</p>
       <p class="tp-note">Lieber per WhatsApp? <a class="link-static" href="#" data-chat-toggle>Nachricht schreiben</a></p>
     </form>
+    <div class="tp-done" id="termin-done" hidden tabindex="-1">
+      <img src="/illu/herz.svg" alt="" width="96" height="96" />
+      <p class="cap">Anfrage angekommen</p>
+      <h2>Vielen Dank, <span id="done-name"></span>!</h2>
+      <p>Ihre Anfrage liegt bei uns im Postfach. Wir melden uns persönlich, in der Regel binnen 24 Stunden. Eilig? Rufen Sie uns gerne an: <a class="link-static" href={`tel:${shop.phoneIntl}`}>{shop.phone}</a>.</p>
+      <div class="tp-insta">
+        <p><strong>Folgen Sie uns schon auf Instagram?</strong><br />Dort zeigen wir, was neu im Laden ist, kleine Geschenkideen und Blicke hinter die Ladentür.</p>
+        <a class="btn btn-solid" href={shop.instagram} target="_blank" rel="noopener">Traumland auf Instagram</a>
+      </div>
+      <a class="link-static" href="/">Zurück zur Startseite</a>
+    </div>
+    <div class="tp-done" id="termin-fail" hidden tabindex="-1">
+      <p class="cap">Fast geschafft</p>
+      <h2>Unser Formular hakt gerade</h2>
+      <p>Ihre Angaben sind nicht verloren. Schicken Sie sie mit einem Tipp per WhatsApp, der Text ist schon ausgefüllt. Oder rufen Sie uns an: <a class="link-static" href={`tel:${shop.phoneIntl}`}>{shop.phone}</a>.</p>
+      <a class="btn btn-solid" id="fail-wa" href="#" target="_blank" rel="noopener">Anfrage per WhatsApp senden</a>
+      <button type="button" class="link-static tp-retry" id="fail-retry">Noch einmal versuchen</button>
+    </div>
+    </div>
   </section>
 </Base>
 <style>
@@ -66,31 +82,45 @@ import { shop } from '../../data/shop';
   .tp-form .field { min-width: 0; }
   .tp-note { font-size: 15px; color: var(--ink-soft); }
   .tp-status { font-size: 17px; font-weight: 500; color: #2f4d37; min-height: 1em; }
+  .tp-done { border: 1px solid var(--ink); background: #fffdf8; padding: 48px 40px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+  .tp-done[hidden] { display: none; }
+  .tp-done h2 { font-size: clamp(32px, 3.2vw, 44px); margin: 0; }
+  .tp-done p { font-size: 18px; color: #343a4d; }
+  .tp-insta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 24px 0; margin: 8px 0; width: 100%; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .tp-retry { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; color: var(--ink); }
   @media (max-width: 560px) { .tp-row { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 900px) { .tp { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 56px; } .tp-form { padding: 24px; } }
+  @media (max-width: 900px) { .tp { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 56px; } .tp-form, .tp-done { padding: 24px; } }
 </style>
 <script>
   const form = document.getElementById('termin-form') as HTMLFormElement | null;
   const status = document.getElementById('termin-status');
   const btn = document.getElementById('termin-submit') as HTMLButtonElement | null;
+  const done = document.getElementById('termin-done');
+  const fail = document.getElementById('termin-fail');
+  const show = (el: HTMLElement | null) => { form!.hidden = true; [done, fail].forEach((x) => x && (x.hidden = x !== el)); el?.focus(); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    const data = new FormData(form);
-    const tag = String(data.get('Wunschtag') || '');
-    if (tag) data.set('Wunschtag', new Date(tag).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-    data.set('_subject', `Terminanfrage von ${data.get('name')}: ${data.get('Anlass')}`);
-    data.set('_replyto', String(data.get('email') || ''));
+    const data: Record<string, string> = {};
+    new FormData(form).forEach((v, k) => { if (String(v).trim()) data[k] = String(v).trim(); });
+    if (data.Wunschtag) data.Wunschtag = new Date(data.Wunschtag + 'T12:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    if (!data.Wunschtag && !data.Tageszeit) data.Wunschtag = 'flexibel, kein fester Wunsch';
     if (btn) { btn.disabled = true; btn.textContent = 'Wird gesendet …'; }
+    if (status) status.textContent = '';
     try {
-      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error();
-      form.reset();
-      if (status) status.textContent = 'Vielen Dank! Ihre Anfrage ist bei uns angekommen. Wir melden uns persönlich bei Ihnen.';
-      if (btn) btn.textContent = 'Anfrage gesendet';
+      const res = await fetch('/api/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.ok) throw new Error();
+      const n = document.getElementById('done-name'); if (n) n.textContent = (data.name || '').split(' ')[0];
+      show(done);
     } catch {
-      if (status) status.textContent = 'Das hat leider nicht geklappt. Bitte rufen Sie uns an unter 0941 51049.';
-      if (btn) { btn.disabled = false; btn.textContent = 'Terminanfrage senden'; }
+      const lines = ['Hallo Traumland-Team, ich möchte gern einen Termin anfragen.', `Anlass: ${data.Anlass || ''}`, data.Wunschtag ? `Wunschtag: ${data.Wunschtag}` : '', data.Tageszeit ? `Tageszeit: ${data.Tageszeit}` : '', data.Kind ? `Kind: ${data.Kind}` : '', data.Nachricht || '', `${data.name || ''}, ${data.email || ''}${data.Telefon ? ', ' + data.Telefon : ''}`].filter(Boolean);
+      const wa = document.getElementById('fail-wa') as HTMLAnchorElement | null;
+      if (wa) wa.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+      show(fail);
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Anfrage senden'; }
     }
   });
+  document.getElementById('fail-retry')?.addEventListener('click', () => { if (fail) fail.hidden = true; if (form) { form.hidden = false; form.scrollIntoView({ behavior: 'smooth' }); } });
 </script>
