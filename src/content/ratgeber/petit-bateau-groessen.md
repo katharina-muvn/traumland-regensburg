@@ -1,6 +1,7 @@
 ---
 title: "Petit Bateau Größen: Wie fallen sie wirklich aus?"
 description: "Petit Bateau misst in Alter und Zentimetern. Größentabelle von 1 Monat bis 36 Monate, Umrechnung in deutsche Größen und Tipps aus dem Fachgeschäft in Regensburg."
+motif: lupe
 category: petit-bateau
 kurz: "Petit Bateau fällt eher schmal und lang aus. Entscheidend ist die Körperlänge in Zentimetern auf dem Etikett, nicht das Alter. Für Babys, die für ihr Alter groß sind, nehmen Sie die nächste Stufe."
 date: 2026-11-02

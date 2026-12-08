@@ -1,6 +1,7 @@
 ---
 title: "Kliniktasche packen für die Geburt in Regensburg"
 description: "Was in die Kliniktasche gehört, für Mama und Baby: Checkliste, Kleidung für den Heimweg und wann gepackt sein sollte. Tipps von Müttern aus Regensburg."
+motif: koffer
 category: erstausstattung
 kurz: "Packen Sie die Kliniktasche etwa ab der 34. Schwangerschaftswoche. Hinein gehören Unterlagen, bequeme Kleidung und Stillnachthemd für Sie, Kleidung für den Heimweg in Größe 50 und 56 für das Baby sowie die Babyschale fürs Auto. Fragen Sie Ihre Klinik nach ihrer eigenen Liste."
 date: 2026-11-26

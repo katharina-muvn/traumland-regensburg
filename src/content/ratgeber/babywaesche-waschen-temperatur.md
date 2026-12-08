@@ -1,6 +1,7 @@
 ---
 title: "Babywäsche waschen: Temperatur, Waschmittel, Weichspüler"
 description: "Bei wie viel Grad wäscht man Babykleidung? Welches Waschmittel ist geeignet und warum Weichspüler nicht in die Babywäsche gehört. Die wichtigsten Regeln im Überblick."
+motif: waschmaschine
 category: pflege
 kurz: "Babykleidung waschen Sie nach Etikett, meist bei 30 bis 40 Grad. Bodys und Lätzchen mit starken Verschmutzungen dürfen, wenn erlaubt, auch heißer. Nehmen Sie ein mildes, parfümfreies Waschmittel und keinen Weichspüler. An der Luft trocknen schont den Stoff."
 date: 2026-12-05

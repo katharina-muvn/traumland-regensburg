@@ -1,6 +1,7 @@
 ---
 title: "Geburtsliste: So funktioniert die Wunschliste im Laden"
 description: "Was eine Geburtsliste ist, warum sie doppelte Geschenke vermeidet und wie Sie bei Traumland in Regensburg Ihre Wünsche für Familie und Freunde hinterlegen."
+motif: geschenk
 category: erstausstattung
 kurz: "Auf einer Geburtsliste hinterlegen werdende Eltern ihre Wünsche im Laden. Großeltern, Paten und Freunde kaufen passend ein, ohne doppelte Geschenke. Bei Traumland in Regensburg legen wir die Liste gemeinsam mit Ihnen an."
 date: 2026-11-27

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { categories } from '../../content.config';
 import { shop } from '../../data/shop';
+import PostArt from '../../components/PostArt.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('ratgeber');
@@ -51,6 +52,7 @@ const toc = headings.filter((h) => h.depth === 2);
 ---
 <Base title={`${d.title} · Traumland Regensburg`} description={d.description} image={d.image} schema={schema} type="article">
   <article class="wrap art">
+    <div class="art-top">
     <header class="art-head">
       <p class="cap crumbs reveal"><a class="link" href="/">Start</a> / <a class="link" href="/ratgeber">Ratgeber</a> / <span class={`cat cat-${d.category}`}>{categories[d.category]}</span></p>
       <h1 class="reveal reveal-d1">{d.title}</h1>
@@ -60,6 +62,8 @@ const toc = headings.filter((h) => h.depth === 2);
       </div>
       <p class="cap meta reveal reveal-d2">Aktualisiert am <time datetime={(d.updated ?? d.date).toISOString()}>{fmt(d.updated ?? d.date)}</time> · {d.minutes} Minuten</p>
     </header>
+    <div class="art-hero reveal reveal-d2"><PostArt motif={d.motif} cat={d.category} size="hero" seed={post.id} /></div>
+    </div>
 
     <div class="art-grid">
       <div class="art-main">
@@ -119,8 +123,11 @@ const toc = headings.filter((h) => h.depth === 2);
     <div class="rel-grid">
       {relatedAll.map((p) => (
         <a href={`/ratgeber/${p.id}`} class="rel">
-          <span class={`cap cat cat-${p.data.category}`}>{categories[p.data.category]}</span>
-          <span class="rel-t">{p.data.title}</span>
+          <PostArt motif={p.data.motif} cat={p.data.category} seed={p.id} />
+          <span class="rel-b">
+            <span class={`cap cat cat-${p.data.category}`}>{categories[p.data.category]}</span>
+            <span class="rel-t">{p.data.title}</span>
+          </span>
         </a>
       ))}
     </div>
@@ -128,7 +135,9 @@ const toc = headings.filter((h) => h.depth === 2);
 </Base>
 <style>
   .art { padding-top: 64px; }
+  .art-top { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: center; }
   .art-head { max-width: 860px; }
+  .art-hero { border: 1px solid var(--sand-dark); }
   .crumbs { color: var(--ink-soft); }
   .crumbs .cat::before { display: none; }
   .art-head h1 { font-size: clamp(38px, 4.4vw, 60px); margin: 20px 0 28px; font-weight: 600; }
@@ -164,12 +173,23 @@ const toc = headings.filter((h) => h.depth === 2);
   .related { padding-top: 90px; padding-bottom: 110px; }
   .related h2 { font-size: 34px; margin-bottom: 24px; }
   .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .rel { border-top: 1px solid var(--ink); padding-top: 18px; text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
+  .rel { border: 1px solid var(--sand-dark); background: #fffdf8; text-decoration: none; display: flex; flex-direction: column; transition: border-color .3s, transform .4s var(--ease); }
+  .rel:hover { border-color: var(--ink); transform: translateY(-3px); }
+  .rel-b { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 22px; }
+  .rel-b .cat { align-self: flex-start; }
   .rel-t { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.2; transition: color .3s; }
   .rel:hover .rel-t { color: var(--accent); }
   @media (max-width: 1020px) {
     .art-grid { grid-template-columns: 1fr; gap: 0; }
     .art-side { display: none; }
     .rel-grid { grid-template-columns: 1fr; }
+    .art-top { grid-template-columns: minmax(0, 1fr) 180px; gap: 28px; }
+  }
+  @media (max-width: 640px) {
+    .art-top { grid-template-columns: minmax(0, 1fr); }
+    .art-hero { order: -1; max-width: 220px; }
+    .rel { flex-direction: row; }
+    .rel :global(.pa) { flex: 0 0 34%; aspect-ratio: 1 / 1; }
+    .rel-t { font-size: 21px; }
   }
 </style>

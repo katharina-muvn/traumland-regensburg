@@ -1,6 +1,7 @@
 ---
 title: "Nachtwäsche aus Baumwolle: Was sie angenehm macht"
 description: "Warum Baumwolle für Nachtwäsche beliebt ist, welche Qualitäten es gibt und wie Damen-Nachtwäsche lange schön bleibt. Mit Tipps aus dem Fachgeschäft."
+motif: mond
 category: mama
 kurz: "Baumwolle ist für Nachtwäsche beliebt, weil sie weich ist, Feuchtigkeit aufnimmt und Luft an die Haut lässt. Gute Qualität erkennt man an dichter Maschenware, sauberen Nähten und daran, dass sie auch nach vielen Wäschen in Form bleibt."
 date: 2026-12-02

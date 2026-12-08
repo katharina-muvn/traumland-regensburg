@@ -1,6 +1,7 @@
 ---
 title: "Kindertracht zur Dult: was passt, was hält"
 description: "Dirndl und Lederhose für Kinder zur Regensburger Dult: Größe, Material, bequemes Darunter und warum Tracht mitwachsen sollte. Tipps aus der Altstadt."
+motif: brezel
 category: regensburg
 kurz: "Zur Regensburger Maidult und Herbstdult tragen viele Kinder Tracht. Wählen Sie Dirndl oder Lederhose eher etwas größer, damit sie eine Saison länger passen, und achten Sie auf bequeme Baumwolle darunter. Für kühle Dult-Abende gehört eine Strickjacke dazu."
 date: 2026-11-17

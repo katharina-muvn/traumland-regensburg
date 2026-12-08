@@ -1,6 +1,7 @@
 ---
 title: "Größe 50, 56 oder 62: Was braucht ein Neugeborenes?"
 description: "Welche Größe für die ersten Wochen? Wie viele Teile in Größe 50 und 56 sinnvoll sind und warum Größe 62 früher kommt als gedacht. Mit Tipps aus 30 Jahren Fachgeschäft."
+motif: wiege
 category: baby
 kurz: "Die meisten Neugeborenen passen in Größe 50 oder 56. Kaufen Sie davon nur wenige Teile, denn viele Babys tragen nach vier bis sechs Wochen schon Größe 62. Den Großteil der Erstausstattung planen Sie am besten in 56 und 62."
 date: 2026-11-12

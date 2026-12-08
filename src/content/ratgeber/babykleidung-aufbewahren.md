@@ -1,6 +1,7 @@
 ---
 title: "Babykleidung aufbewahren und weitergeben"
 description: "So lagern Sie Babykleidung für Geschwister oder zum Weitergeben: sauber, trocken, sortiert. Mit Tipps gegen Stockflecken, Vergilben und Motten."
+motif: stapel
 category: pflege
 kurz: "Bewahren Sie Babykleidung frisch gewaschen und vollständig trocken auf, sortiert nach Größe, in Baumwollbeuteln oder Kartons an einem trockenen, dunklen Ort. Plastikkisten ohne Luftaustausch können zu Stockflecken führen. Vor dem nächsten Tragen einmal waschen."
 date: 2026-12-08

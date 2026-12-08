@@ -1,6 +1,7 @@
 ---
 title: "Mit Kindern durch die Regensburger Altstadt"
 description: "Tipps für einen entspannten Tag mit Baby und Kleinkind in der Regensburger Altstadt: Anreise, Parken, Pausen, Kinderwagen und ein Stopp bei Traumland."
+motif: dom
 category: regensburg
 kurz: "Die Regensburger Altstadt lässt sich gut mit Kinderwagen erkunden, wenn man Kopfsteinpflaster und enge Gassen einplant. Parkhäuser wie Petersweg liegen nah an der südlichen Altstadt. Für Pausen helfen Cafés und die Initiative Nette Toilette. Spielplätze und Grün finden Sie etwa im Stadtpark und an der Donau."
 date: 2026-11-19
@@ -16,6 +17,9 @@ faq:
 ## Anreise und Parken
 
 Regensburg hat ein dichtes Busnetz, und viele Linien halten am Rand der Altstadt. Mit dem Auto parken Sie am besten in einem der Parkhäuser. Für die südliche Altstadt, also auch zu uns in die Fröhliche-Türken-Straße, ist das Parkhaus Petersweg nur wenige Gehminuten entfernt.
+
+
+![Altstadt für Familien](/grafik/altstadt-karte.svg)
 
 ## Mit dem Kinderwagen unterwegs
 

@@ -1,6 +1,7 @@
 ---
 title: "Was zieht man im Wochenbett an?"
 description: "Bequeme Kleidung für die ersten Wochen nach der Geburt: Nachtwäsche, Unterwäsche, Kleidung für Besuch und Spaziergang. Praktisch und trotzdem schön."
+motif: nachthemd
 category: mama
 kurz: "Im Wochenbett zählen Bequemlichkeit und Stillfreundlichkeit. Bewährt haben sich weiche Nachthemden oder Pyjamas mit Knopfleiste, hohe Baumwollunterhosen, Still-BHs, warme Socken und lockere Kleidung mit elastischem Bund für Besuch und erste Spaziergänge."
 date: 2026-11-30

@@ -1,6 +1,7 @@
 ---
 title: "Baby im Winter anziehen: Wie warm ist richtig?"
 description: "Zwiebelprinzip, Nackentest und die richtigen Materialien: So ziehen Sie Ihr Baby im Regensburger Winter warm, aber nicht zu warm an."
+motif: flocke
 category: baby
 kurz: "Ziehen Sie Ihr Baby im Winter nach dem Zwiebelprinzip an: mehrere dünne Schichten statt eines dicken Teils. Ob es warm genug ist, fühlen Sie am Nacken, nicht an den Händen. Drinnen und im Auto kommen dicke Jacken und Mützen aus."
 date: 2026-11-14
@@ -21,6 +22,9 @@ Nach dem Zwiebelprinzip. Mehrere dünne Schichten halten wärmer als eine dicke 
 2. Strampler oder Hose mit Oberteil
 3. Strickjacke oder Pullover
 4. Für draußen: Overall oder Jacke, Mütze, Handschuhe und warme Füßlinge
+
+
+![Das Zwiebelprinzip](/grafik/zwiebelprinzip.svg)
 
 ## Wie fühle ich, ob meinem Baby zu warm ist?
 

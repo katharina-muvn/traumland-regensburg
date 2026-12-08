@@ -1,6 +1,7 @@
 ---
 title: "Babygrößen: Welche Größe passt in welchem Monat?"
 description: "Babygrößen-Tabelle von 50 bis 98 mit Alter und Körperlänge, Tipps zum Messen und warum Babys oft schneller aus der Kleidung wachsen als gedacht."
+motif: buegel
 category: baby
 kurz: "In Deutschland entspricht die Babygröße der Körperlänge in Zentimetern. Größe 62 passt also einem Baby bis etwa 62 cm. Im ersten Lebensjahr wachsen Babys rund 25 cm, deshalb lohnt es sich, nur wenige Teile in den kleinsten Größen zu kaufen."
 date: 2026-11-10
@@ -19,6 +20,9 @@ faq:
 Die deutsche Konfektionsgröße für Babys entspricht ungefähr der Körperlänge in Zentimetern. Ab Größe 50 steigen die Größen in Schritten von sechs Zentimetern. Ein Strampler in Größe 68 passt also einem Baby bis etwa 68 cm.
 
 Französische Marken wie Petit Bateau geben stattdessen ein Alter und die Körperlänge an. Die Umrechnung finden Sie in unserem Beitrag zu den Petit Bateau Größen.
+
+
+![Kindergrößen von 86 bis 128](/grafik/kleinkind-groessen.svg)
 
 ## Babygrößen-Tabelle
 

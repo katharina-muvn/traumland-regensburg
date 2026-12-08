@@ -1,6 +1,7 @@
 ---
 title: "Was zieht das Baby zur Taufe an?"
 description: "Taufkleid, Anzug oder schlichtes Weiß: Ideen für das Taufoutfit, praktische Tipps für den Tag und passende Geschenke von Paten und Großeltern."
+motif: kerze
 category: baby
 kurz: "Traditionell trägt ein Baby zur Taufe Weiß oder Creme, als Kleid, Strampler oder kleiner Anzug. Wichtiger als Spitze ist, dass das Outfit bequem ist, sich leicht wechseln lässt und zur Jahreszeit passt. Planen Sie immer ein zweites Outfit ein."
 date: 2026-11-18

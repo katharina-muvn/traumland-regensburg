@@ -1,6 +1,7 @@
 ---
 title: "Geschenk zur Geburt in Regensburg: worauf es ankommt"
 description: "Was schenkt man zur Geburt? Die richtige Größe, sinnvolle Teile und Geschenke, die wirklich genutzt werden. Mit Geschenkservice in der Regensburger Altstadt."
+motif: geschenk
 category: regensburg
 kurz: "Zur Geburt schenken Sie am besten Kleidung eine oder zwei Größen größer, etwa 62 oder 68, weil die kleinen Größen meist schon reichlich vorhanden sind. Beliebt sind Bodys im Set, ein Schlafanzug oder eine Strickjacke. In Regensburg stellt Traumland in der Altstadt Geschenke nach Budget zusammen und verpackt sie."
 date: 2026-11-21

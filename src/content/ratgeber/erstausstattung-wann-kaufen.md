@@ -1,6 +1,7 @@
 ---
 title: "Wann sollte man die Erstausstattung kaufen?"
 description: "Der beste Zeitpunkt für die Babyerstausstattung, was zuerst da sein sollte und warum sich eine Beratung im zweiten Schwangerschaftsdrittel lohnt."
+motif: kinderwagen
 category: erstausstattung
 kurz: "Die meisten Eltern kaufen die Erstausstattung im zweiten Drittel der Schwangerschaft, etwa ab der 20. Woche. Spätestens vier bis sechs Wochen vor dem Geburtstermin sollten Kleidung, Schlafsack und die Kliniktasche bereit sein."
 date: 2026-11-24

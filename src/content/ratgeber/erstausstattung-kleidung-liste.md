@@ -1,6 +1,7 @@
 ---
 title: "Erstausstattung Kleidung: die Liste aus dreißig Jahren Erfahrung"
 description: "Wie viele Bodys, Strampler und Schlafanzüge braucht ein Baby wirklich? Unsere Checkliste für die Erstausstattung, sortiert nach Größe und Jahreszeit."
+motif: body
 category: erstausstattung
 kurz: "Für die ersten Wochen braucht ein Baby etwa fünf bis sieben Bodys, vier bis sechs Strampler oder Hosen mit Oberteil, drei bis vier Schlafanzüge, zwei Strickjacken, Mützchen, Söckchen und je nach Jahreszeit einen Overall. Mehr ist selten nötig, weil Babys schnell wachsen."
 date: 2026-11-22
@@ -17,6 +18,9 @@ faq:
 ## Wie viel Kleidung braucht ein Baby wirklich?
 
 Weniger, als die meisten Listen behaupten. Babys wachsen in den ersten Monaten schnell, und zur Geburt kommen oft Geschenke dazu. Planen Sie so, dass Sie etwa alle zwei bis drei Tage waschen.
+
+
+![Vier Body-Arten](/grafik/body-arten.svg)
 
 ## Die Checkliste pro Größe
 

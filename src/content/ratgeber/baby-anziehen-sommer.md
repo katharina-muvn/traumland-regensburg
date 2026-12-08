@@ -1,6 +1,7 @@
 ---
 title: "Baby im Sommer anziehen: Kleidung bei Hitze"
 description: "Was trägt ein Baby bei 25 oder 30 Grad? Luftige Baumwolle, Sonnenschutz und die richtige Kleidung für Spaziergänge an der Donau."
+motif: sonne
 category: baby
 kurz: "Bei Hitze reicht Babys oft ein kurzärmliger Body aus dünner Baumwolle. Draußen schützen ein Sonnenhut mit Nackenschutz und leichte, lange Kleidung vor der Sonne. Babys im ersten Lebensjahr gehören nicht in die direkte Sonne."
 date: 2026-11-15

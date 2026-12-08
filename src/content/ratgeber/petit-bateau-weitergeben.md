@@ -1,6 +1,7 @@
 ---
 title: "Warum sich Petit Bateau zum Weitergeben eignet"
 description: "Dichte Maschenware, verstärkte Nähte, zeitlose Schnitte: Was Petit Bateau langlebig macht und wie Babykleidung mehrere Geschwister übersteht."
+motif: herz
 category: petit-bateau
 kurz: "Petit Bateau strickt seine Maschenware besonders dicht und verstärkt stark beanspruchte Nähte. Dazu kommen zeitlose Schnitte und Farben. Gut gepflegt hält ein Teil deshalb oft für mehrere Kinder, was den Preis pro Tragezeit deutlich senkt."
 date: 2026-11-08

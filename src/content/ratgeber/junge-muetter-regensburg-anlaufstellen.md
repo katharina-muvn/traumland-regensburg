@@ -1,6 +1,7 @@
 ---
 title: "Junge Mütter in Regensburg: Treffs und Anlaufstellen"
 description: "Wo junge Eltern in Regensburg Austausch, Beratung und Kurse finden: Familienstützpunkte, Hebammen, Elterncafés. Ein Überblick aus der Altstadt."
+motif: herz
 category: mama
 kurz: "In Regensburg finden junge Eltern Unterstützung bei den Familienstützpunkten der Stadt, die es seit 2011 gibt. Sie bieten offene Treffs, Eltern-Kind-Gruppen und Beratung. Dazu kommen Hebammen, Rückbildungskurse und Elterncafés. Die Stadt Regensburg informiert auf ihrer Website über alle Angebote."
 date: 2026-12-01

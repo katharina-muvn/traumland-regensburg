@@ -1,6 +1,7 @@
 ---
 title: "Strick und Wolle bei Kinderkleidung pflegen"
 description: "Strickjacken und Wolle für Kinder richtig waschen, trocknen und lagern. So bleiben sie weich und in Form, auch nach vielen Wintern."
+motif: handschuh
 category: pflege
 kurz: "Waschen Sie Strick und Wolle im Woll- oder Handwaschprogramm mit Wollwaschmittel bei niedriger Temperatur. Nicht wringen und nicht in den Trockner. Liegend auf einem Handtuch trocknen. Wolle muss außerdem seltener gewaschen werden, oft genügt Auslüften."
 date: 2026-12-07

@@ -1,6 +1,7 @@
 ---
 title: "Babykleidung vor dem ersten Tragen waschen?"
 description: "Warum neue Babykleidung vor dem ersten Tragen gewaschen werden sollte, bei welcher Temperatur und mit welchem Waschmittel. Kurz und praktisch erklärt."
+motif: waschmaschine
 category: pflege
 kurz: "Ja, waschen Sie neue Babykleidung vor dem ersten Tragen. Das entfernt Rückstände aus Herstellung, Transport und Lager und macht den Stoff weicher. Ein mildes, parfümfreies Waschmittel bei der Temperatur auf dem Etikett genügt, Weichspüler ist unnötig."
 date: 2026-12-04

@@ -1,6 +1,7 @@
 ---
 title: "Geschenk für die frischgebackene Mama: Ideen, die wirklich helfen"
 description: "Nicht immer nur fürs Baby: Geschenkideen für junge Mütter nach der Geburt, von weicher Nachtwäsche bis zum Gutschein für Zeit. Aus Regensburg."
+motif: geschenk
 category: mama
 kurz: "Junge Mütter freuen sich über Geschenke, die die ersten Wochen leichter machen: weiche, stillfreundliche Nachtwäsche, ein gekochtes Essen, Hilfe im Haushalt oder ein paar Stunden Zeit für sich. Ein Geschenk nur für die Mama ist eine schöne Abwechslung zu den vielen Babysachen."
 date: 2026-12-03

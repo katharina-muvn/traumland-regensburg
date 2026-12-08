@@ -1,6 +1,7 @@
 ---
 title: "Die Marinière: Geschichte eines Ringelshirts"
 description: "Wie das blau-weiß gestreifte Matrosenshirt zum Klassiker wurde und warum die Marinière von Petit Bateau bis heute in Kinderschränken und Damengarderoben hängt."
+motif: ringel
 category: petit-bateau
 kurz: "Die Marinière ist das blau-weiß geringelte Shirt nach dem Vorbild französischer Matrosenhemden. Petit Bateau fertigt sie seit Jahrzehnten für Babys, Kinder und Erwachsene. Sie gilt als zeitloser Klassiker, der sich gut weitergeben lässt."
 date: 2026-11-06

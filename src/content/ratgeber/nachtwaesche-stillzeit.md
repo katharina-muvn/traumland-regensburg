@@ -1,6 +1,7 @@
 ---
 title: "Stillfreundliche Nachtwäsche: worauf es ankommt"
 description: "Knopfleiste, weiche Baumwolle, bequemer Schnitt: Worauf junge Mütter bei Nachtwäsche für Wochenbett und Stillzeit achten sollten."
+motif: nachthemd
 category: mama
 kurz: "Stillfreundliche Nachtwäsche lässt sich vorn öffnen, etwa mit Knopfleiste oder Wickelschnitt. Sie besteht aus weicher, saugfähiger Baumwolle, die viele Wäschen verträgt, und sitzt locker über Bauch und Brust. Zwei bis drei Teile zum Wechseln sind sinnvoll."
 date: 2026-11-29

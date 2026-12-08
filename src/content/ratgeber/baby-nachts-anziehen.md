@@ -1,6 +1,7 @@
 ---
 title: "Was zieht ein Baby nachts an?"
 description: "Schlafsack, Schlafanzug, Body: Welche Kleidung Babys nachts tragen, welche Raumtemperatur sinnvoll ist und worauf Sie beim sicheren Schlafen achten."
+motif: mond
 category: baby
 kurz: "Nachts trägt ein Baby einen Body und je nach Raumtemperatur einen Schlafanzug, darüber einen Schlafsack in passender Größe. Decken, Kissen und Mützen gehören nicht ins Babybett. Ein Schlafzimmer zwischen 16 und 18 Grad gilt als angenehm."
 date: 2026-11-16

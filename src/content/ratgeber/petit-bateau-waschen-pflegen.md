@@ -1,6 +1,7 @@
 ---
 title: "Petit Bateau richtig waschen, damit es Jahre hält"
 description: "Pflegetipps für Petit Bateau Bodys, Unterwäsche, Strick und Ringelshirts. So bleiben Farbe und Form erhalten, oft für mehrere Geschwister."
+motif: ringel
 category: pflege
 kurz: "Waschen Sie Petit Bateau nach Pflegeetikett, auf links und mit ähnlichen Farben. Ein mildes Waschmittel ohne Weichspüler und Trocknen an der Luft erhalten Farbe und Form. Strick und Wolle kommen ins Wollprogramm und trocknen liegend."
 date: 2026-12-07

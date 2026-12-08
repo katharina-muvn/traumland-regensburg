@@ -1,6 +1,7 @@
 ---
 title: "Flecken aus Babykleidung entfernen: Milch, Brei und Karotte"
 description: "Hausmittel und Tricks gegen typische Babyflecken: Muttermilch, Babybrei, Karotte, Obst und Stuhlgang. So wird der Lieblingsbody wieder sauber."
+motif: tropfen
 category: pflege
 kurz: "Behandeln Sie Babyflecken so schnell wie möglich mit kaltem Wasser, denn heißes Wasser kann Eiweiß im Stoff fixieren. Gallseife hilft bei Milch, Brei und Stuhlgang. Karottenflecken bleichen in der Sonne oft von selbst aus. Danach normal nach Etikett waschen."
 date: 2026-12-06

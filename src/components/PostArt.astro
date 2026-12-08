@@ -1,0 +1,29 @@
+---
+// Illustration im Traumland-Stil: Motiv auf Kategoriefarbe, mit kleinen Akzenten.
+interface Props { motif: string; cat: string; size?: 'card' | 'hero' | 'tile'; seed?: string }
+const { motif, cat, size = 'card', seed = motif } = Astro.props;
+let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+const variant = h % 4;
+---
+<div class={`pa pa-${size} pa-v${variant} cat-${cat}`} aria-hidden="true">
+  <span class="pa-disc"></span>
+  <span class="pa-dots"></span>
+  <img src={`/illu/${motif}.svg`} alt="" loading="lazy" decoding="async" width="200" height="200" />
+</div>
+<style>
+  .pa { position: relative; overflow: hidden; background: var(--cb); aspect-ratio: 4 / 3; display: grid; place-items: center; isolation: isolate; }
+  .pa-hero { aspect-ratio: 1 / 1; }
+  .pa-tile { aspect-ratio: 1 / 1; }
+  .pa-disc { position: absolute; width: 62%; aspect-ratio: 1; border-radius: 50%; background: #fbf8f2; opacity: .75; z-index: -1; transition: transform .7s var(--ease); }
+  .pa-v1 .pa-disc { transform: translate(-14%, 8%); }
+  .pa-v2 .pa-disc { transform: translate(16%, -6%); border-radius: 46% 54% 50% 50%; }
+  .pa-v3 .pa-disc { width: 70%; border-radius: 0; transform: rotate(8deg) scale(.82); }
+  .pa-dots { position: absolute; inset: 0; z-index: -1; opacity: .35; background-image: radial-gradient(var(--c) 1.4px, transparent 1.6px); background-size: 18px 18px; mask-image: linear-gradient(135deg, #000 0 22%, transparent 40%); }
+  .pa-v1 .pa-dots, .pa-v3 .pa-dots { mask-image: linear-gradient(315deg, #000 0 22%, transparent 40%); }
+  .pa img { width: 48%; height: auto; transition: transform .7s var(--ease); }
+  .pa-hero img { width: 62%; }
+  .pa-tile img { width: 64%; }
+  a:hover .pa img, a:focus-visible .pa img { transform: translateY(-4px) rotate(-3deg) scale(1.04); }
+  a:hover .pa-disc { transform: scale(1.06); }
+  @media (prefers-reduced-motion: reduce) { .pa img, .pa-disc { transition: none; } }
+</style>

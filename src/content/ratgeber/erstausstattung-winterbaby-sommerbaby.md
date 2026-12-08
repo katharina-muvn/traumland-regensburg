@@ -1,6 +1,7 @@
 ---
 title: "Erstausstattung nach Jahreszeit: Winterbaby oder Sommerbaby?"
 description: "Was ein Winterbaby zusätzlich braucht und worauf es bei einem Sommerbaby ankommt. Die Erstausstattung passend zum Geburtsmonat planen."
+motif: flocke
 category: erstausstattung
 kurz: "Winterbabys brauchen wärmere Bodys, Strickjacken, einen wattierten Overall, Mütze und dickere Schlafsäcke. Sommerbabys kommen mit kurzärmligen Bodys, leichten Stramplern, Sonnenhut und dünnen Schlafsäcken aus. Die Grundausstattung bleibt gleich."
 date: 2026-11-28

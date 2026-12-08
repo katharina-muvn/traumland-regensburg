@@ -1,12 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PostArt from '../../components/PostArt.astro';
 import { getCollection } from 'astro:content';
-import { categories } from '../../content.config';
+import { categories, categoryIntro, categoryOrder } from '../../content.config';
 
 const posts = (await getCollection('ratgeber')).sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.date - +a.data.date);
-const featured = posts[0];
-const rest = posts.slice(1);
-const used = Object.keys(categories).filter((c) => posts.some((p) => p.data.category === c));
+const byCat = categoryOrder
+  .map((c) => ({ c, items: posts.filter((p) => p.data.category === c) }))
+  .filter((g) => g.items.length);
+const tileMotif: Record<string, string> = { anlaesse: 'kerze', baby: 'body', erstausstattung: 'wiege', kleinkind: 'schuh', regensburg: 'dom', 'petit-bateau': 'ringel', mama: 'nachthemd', pflege: 'waschmaschine' };
+
+// Saisonal oben: im Advent Weihnachtsthemen, sonst die Meistgelesenen
+const month = new Date().getMonth();
+const seasonal: Record<number, string[]> = {
+  10: ['weihnachtsgeschenke-baby-kleinkind', 'regensburg-weihnachtsmarkt-mit-kindern', 'baby-warm-halten'],
+  11: ['weihnachtsgeschenke-baby-kleinkind', 'regensburg-weihnachtsmarkt-mit-kindern', 'baby-warm-halten'],
+  0: ['baby-warm-halten', 'winterjacke-autositz-baby', 'erste-schuhe-kaufen'],
+  6: ['einschulung-outfit-erster-schultag', 'schultuete-fuellen-ideen', 'einschulung-checkliste-eltern'],
+  7: ['einschulung-outfit-erster-schultag', 'schultuete-fuellen-ideen', 'einschulung-checkliste-eltern'],
+};
+const pickIds = seasonal[month] ?? ['petit-bateau-groessen', 'erstausstattung-kleidung-liste', 'geschenke-werdende-eltern'];
+const picks = pickIds.map((id) => posts.find((p) => p.id === id)).filter(Boolean) as typeof posts;
+const SHOW = 6;
+
 const schema = [{
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -15,99 +31,159 @@ const schema = [{
 }];
 ---
 <Base
-  title="Ratgeber für Eltern in Regensburg · Baby, Erstausstattung, Pflege · Traumland"
-  description="Antworten aus 30 Jahren Fachgeschäft: Erstausstattung, Babygrößen, Petit Bateau, Waschen und Pflege, Tipps für junge Mütter in Regensburg. Vom Traumland-Team aus der Altstadt."
+  title="Ratgeber für Eltern in Regensburg · Baby, Taufe, Einschulung, Erstausstattung · Traumland"
+  description={`${posts.length} Antworten aus 30 Jahren Fachgeschäft: Erstausstattung, Babygrößen, erste Schuhe, Taufe, Einschulung, Pflege und Familienalltag in Regensburg. Vom Traumland-Team aus der Altstadt.`}
   schema={schema}
 >
   <section class="wrap rg-head">
     <p class="cap reveal">Ratgeber aus dem Laden</p>
-    <h1 class="reveal reveal-d1">Was Eltern uns fragen, beantwortet von unserem Team</h1>
-    <p class="rg-lead reveal reveal-d2">Mütter und Großmütter mit vielen Jahren Erfahrung in Kinderwäsche schreiben hier auf, was wir im Laden jeden Tag erklären. Zu Größen, Erstausstattung, Pflege und dem Familienalltag in Regensburg.</p>
+    <h1 class="reveal reveal-d1">Was Eltern uns fragen. Beantwortet von Müttern und Großmüttern.</h1>
+    <p class="rg-lead reveal reveal-d2">{posts.length} Beiträge in acht Themen. Wählen Sie Ihr Thema oder stöbern Sie, was gerade gefragt ist.</p>
   </section>
 
-  <section class="wrap rg-feat reveal">
-    <a href={`/ratgeber/${featured.id}`} class="feat">
-      <div class="feat-img zoom"><img src={featured.data.image} alt="" /></div>
-      <div class="feat-text">
-        <p class={`cap cat cat-${featured.data.category}`}>{categories[featured.data.category]} · Meistgelesen</p>
-        <h2>{featured.data.title}</h2>
-        <p class="feat-ex">{featured.data.kurz}</p>
-        <p class="cap rg-meta">{featured.data.minutes} Minuten Lesezeit</p>
-      </div>
-    </a>
-  </section>
+  <nav class="wrap tiles" aria-label="Themen im Ratgeber">
+    {byCat.map(({ c, items }, i) => (
+      <a href={`#thema-${c}`} class={`tile reveal reveal-d${(i % 3) + 1}`}>
+        <PostArt motif={tileMotif[c]} cat={c} size="tile" seed={c} />
+        <span class="tile-name">{categories[c]}</span>
+        <span class="tile-count">{items.length} Beiträge</span>
+      </a>
+    ))}
+  </nav>
 
-  <section class="wrap">
-    <div class="rg-filter reveal" role="toolbar" aria-label="Nach Thema filtern">
-      <button type="button" class="chip is-on" data-f="alle" aria-pressed="true">Alle Themen</button>
-      {used.map((c) => <button type="button" class={`chip cat-${c}`} aria-pressed="false" data-f={c}>{categories[c]}</button>)}
+  <section class="wrap picks" aria-labelledby="picks-h">
+    <div class="sec-head">
+      <p class="cap">Gerade gefragt</p>
+      <h2 id="picks-h">Was Eltern diesen Monat wissen wollen</h2>
     </div>
-    <ol class="rg-list" id="rg-list">
-      {rest.map((p) => (
-        <li data-c={p.data.category} class="reveal">
-          <a href={`/ratgeber/${p.id}`} class="row">
-            <span class={`cap cat cat-${p.data.category} row-cat`}>{categories[p.data.category]}</span>
-            <span class="row-main">
-              <span class="row-title">{p.data.title}</span>
-              <span class="row-ex">{p.data.description}</span>
-            </span>
-            <span class="row-arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
+    <div class="picks-grid">
+      {picks.map((p, i) => (
+        <a href={`/ratgeber/${p.id}`} class={`card ${i === 0 ? 'card-big' : ''} reveal`}>
+          <PostArt motif={p.data.motif} cat={p.data.category} seed={p.id} />
+          <span class="card-body">
+            <span class={`cap cat cat-${p.data.category}`}>{categories[p.data.category]}</span>
+            <span class="card-t">{p.data.title}</span>
+            {i === 0 && <span class="card-ex">{p.data.kurz}</span>}
+            <span class="card-meta">{p.data.minutes} Minuten Lesezeit</span>
+          </span>
+        </a>
       ))}
-    </ol>
+    </div>
   </section>
+
+  {byCat.map(({ c, items }, gi) => (
+    <section class={`world cat-${c}`} id={`thema-${c}`} aria-labelledby={`h-${c}`}>
+      <div class="wrap">
+        <div class="world-head">
+          <div>
+            <p class="cap world-num">Thema {String(gi + 1).padStart(2, '0')} · {items.length} Beiträge</p>
+            <h2 id={`h-${c}`}>{categories[c]}</h2>
+          </div>
+          <p class="world-intro">{categoryIntro[c]}</p>
+        </div>
+        <ul class="world-grid" data-more={items.length > SHOW ? '' : undefined}>
+          {items.map((p, i) => (
+            <li class={i >= SHOW ? 'is-extra' : ''}>
+              <a href={`/ratgeber/${p.id}`} class="card">
+                <PostArt motif={p.data.motif} cat={c} seed={p.id} />
+                <span class="card-body">
+                  <span class="card-t">{p.data.title}</span>
+                  <span class="card-ex">{p.data.description}</span>
+                  <span class="card-meta">{p.data.minutes} Minuten</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {items.length > SHOW && (
+          <button type="button" class="btn btn-ghost world-more" aria-expanded="false">Alle {items.length} Beiträge zeigen</button>
+        )}
+      </div>
+    </section>
+  ))}
 
   <section class="wrap rg-cta reveal">
-    <h2>Lieber persönlich fragen?</h2>
-    <p class="muted">Im Laden in der Fröhliche-Türken-Straße nehmen wir uns Zeit. Mit Termin ganz in Ruhe.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+    <h2>Ihre Frage war nicht dabei?</h2>
+    <p class="muted">Im Laden in der Fröhliche-Türken-Straße nehmen wir uns Zeit. Mit Termin ganz in Ruhe, oder schreiben Sie uns kurz.</p>
+    <div class="cta-btns">
       <a class="btn btn-solid" href="/termin">Beratungstermin</a>
       <a class="btn btn-ghost" href="#" data-chat-toggle>Nachricht schreiben</a>
     </div>
   </section>
 </Base>
 <style>
-  .rg-head { padding-top: 90px; padding-bottom: 50px; text-align: center; max-width: 980px; }
-  .rg-head h1 { font-size: clamp(40px, 4.6vw, 62px); margin: 16px 0 24px; }
-  .rg-lead { font-size: 19px; color: var(--ink-soft); max-width: 720px; margin: 0 auto; font-weight: 400; }
-  .rg-feat { padding-bottom: 70px; }
-  .feat { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; text-decoration: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 40px 0; }
-  .feat-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .feat h2 { font-size: clamp(34px, 3.4vw, 48px); margin: 16px 0; transition: color .3s; }
-  .feat:hover h2 { color: var(--accent); }
-  .feat-ex { font-size: 18px; color: var(--ink-soft); font-weight: 400; }
-  .rg-meta { margin-top: 20px; color: var(--ink-soft); }
-  .rg-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-  .chip { border: 1px solid var(--ink-soft); background: transparent; padding: 10px 16px; min-height: 44px; font: 500 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--c, var(--ink)); background: var(--cb, transparent); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
-  .chip:hover { border-color: var(--c, var(--ink)); }
-  .chip.is-on { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: var(--paper); }
-  .rg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .rg-list li[hidden] { display: none; }
-  .row { display: grid; grid-template-columns: 230px 1fr 40px; gap: 32px; align-items: center; padding: 28px 30px; background: #fffdf8; border: 1px solid var(--line); text-decoration: none; transition: border-color .3s, box-shadow .4s var(--ease), transform .4s var(--ease); }
-  .row:hover, .row:focus-visible { border-color: var(--ink); box-shadow: 0 10px 28px rgba(34,40,58,.10); transform: translateY(-2px); }
-  .row-cat { justify-self: start; }
-  .row-main { display: flex; flex-direction: column; gap: 8px; }
-  .row-title { font-family: var(--serif); font-size: clamp(27px, 2.4vw, 33px); font-weight: 600; line-height: 1.15; color: var(--ink); }
-  .row-ex { font-size: 17px; color: var(--ink-soft); max-width: 720px; line-height: 1.55; }
-  .row-arrow { font-size: 22px; transition: transform .4s var(--ease); }
-  .row:hover .row-arrow { transform: translateX(6px); }
-  .rg-cta { text-align: center; padding-top: 100px; padding-bottom: 110px; }
-  .rg-cta h2 { font-size: clamp(32px, 3vw, 42px); margin-bottom: 10px; }
+  .rg-head { padding-top: 84px; padding-bottom: 44px; max-width: 980px; text-align: center; }
+  .rg-head h1 { font-size: clamp(36px, 4.4vw, 60px); margin: 16px 0 20px; }
+  .rg-lead { font-size: 19px; color: var(--ink-soft); }
+
+  .tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; padding-bottom: 80px; }
+  .tile { text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+  .tile-name { font-weight: 500; font-size: 16px; line-height: 1.25; margin-top: 4px; }
+  .tile-count { font-size: 14px; color: var(--ink-soft); }
+  .tile:hover .tile-name { color: var(--accent); }
+
+  .sec-head { margin-bottom: 28px; }
+  .sec-head h2 { font-size: clamp(30px, 3vw, 42px); margin-top: 8px; }
+  .picks { padding-bottom: 96px; }
+  .picks-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 24px; }
+
+  .card { text-decoration: none; display: flex; flex-direction: column; background: #fffdf8; border: 1px solid var(--sand-dark); height: 100%; transition: border-color .3s, transform .4s var(--ease), box-shadow .4s var(--ease); }
+  .card:hover, .card:focus-visible { border-color: var(--ink); transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(34, 40, 58, .45); }
+  .card-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 22px; flex: 1; }
+  .card-t { font-family: var(--serif); font-size: 25px; font-weight: 600; line-height: 1.15; }
+  .card-big .card-t { font-size: clamp(28px, 2.6vw, 36px); }
+  .card-ex { font-size: 16px; color: var(--ink-soft); line-height: 1.5; }
+  .card-meta { margin-top: auto; padding-top: 6px; font-size: 14px; color: var(--ink-soft); }
+  .card .cat { align-self: flex-start; }
+
+  .world { background: color-mix(in srgb, var(--cb) 55%, var(--paper)); border-top: 4px solid var(--c); padding: 80px 0 88px; }
+  .world-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 36px; }
+  .world-num { color: var(--c); }
+  .world h2 { font-size: clamp(36px, 4vw, 56px); color: var(--c); margin-top: 6px; }
+  .world-intro { font-size: 18px; color: var(--ink-soft); max-width: 520px; }
+  .world-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .world .card { border-color: color-mix(in srgb, var(--c) 22%, transparent); }
+  .world .card:hover { border-color: var(--c); }
+  .world .card-t { font-size: 23px; }
+  :global(.js) .world-grid[data-more] .is-extra { display: none; }
+  :global(.js) .world-grid.is-open .is-extra { display: block; }
+  .world-more { margin-top: 30px; }
+
+  .rg-cta { text-align: center; padding-top: 100px; padding-bottom: 120px; max-width: 760px; }
+  .rg-cta h2 { font-size: clamp(32px, 3.4vw, 46px); margin-bottom: 14px; }
+  .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+
+  @media (max-width: 1100px) {
+    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
   @media (max-width: 900px) {
-    .row { padding: 22px 20px; }
-    .feat { grid-template-columns: 1fr; gap: 24px; }
-    .row { grid-template-columns: 1fr; gap: 10px; }
-    .row-arrow { display: none; }
-    .rg-head { padding-top: 56px; }
+    .picks-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .picks-grid .card-big { grid-column: 1 / -1; }
+    .world-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .world-head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+  @media (max-width: 600px) {
+    .rg-head { padding-top: 48px; text-align: left; }
+    .tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 56px; }
+    .tile { flex: 0 0 38%; scroll-snap-align: start; }
+    .picks-grid, .world-grid { grid-template-columns: minmax(0, 1fr); }
+    .world { padding: 56px 0 60px; }
+    .world-grid { gap: 14px; }
+    .world .card { flex-direction: row; }
+    .world .card :global(.pa) { flex: 0 0 34%; aspect-ratio: 1 / 1; }
+    .world .card-body { padding: 14px 16px; gap: 6px; }
+    .world .card-t { font-size: 20px; }
+    .world .card-ex { display: none; }
+    .card-meta { font-size: 13px; }
   }
 </style>
 <script>
-  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
-  const rows = document.querySelectorAll<HTMLLIElement>('#rg-list li');
-  chips.forEach((c) => c.addEventListener('click', () => {
-    chips.forEach((x) => { x.classList.toggle('is-on', x === c); x.setAttribute('aria-pressed', String(x === c)); });
-    const f = c.dataset.f;
-    rows.forEach((r) => { r.hidden = !(f === 'alle' || r.dataset.c === f); if (!r.hidden) r.classList.add('is-in'); });
-  }));
+  document.querySelectorAll<HTMLButtonElement>('.world-more').forEach((b) => {
+    b.addEventListener('click', () => {
+      const grid = b.previousElementSibling as HTMLElement;
+      const open = grid.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Weniger zeigen' : `Alle ${grid.children.length} Beiträge zeigen`;
+    });
+  });
 </script>

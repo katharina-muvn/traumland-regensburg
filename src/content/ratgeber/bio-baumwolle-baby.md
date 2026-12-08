@@ -1,6 +1,7 @@
 ---
 title: "Bio-Baumwolle für Babys: Lohnt sich das?"
 description: "Was Bio-Baumwolle von konventioneller unterscheidet, was das OEKO-TEX-Siegel bedeutet und worauf Eltern bei Babykleidung achten sollten."
+motif: blatt
 category: baby
 kurz: "Bio-Baumwolle wird ohne synthetische Pestizide und Dünger angebaut und ist besser für Böden und Menschen im Anbau. Für Babyhaut zählt zusätzlich, ob das fertige Kleidungsstück auf Schadstoffe geprüft ist, etwa nach OEKO-TEX Standard 100. Am besten ist beides."
 date: 2026-11-20

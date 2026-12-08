@@ -1,6 +1,7 @@
 ---
 title: "Petit Bateau in Regensburg kaufen: im Laden oder online?"
 description: "Wo es Petit Bateau in Regensburg gibt, was der Kauf im Fachgeschäft bringt und wann sich online lohnt. Ehrlich beantwortet vom Traumland-Team aus der Altstadt."
+motif: tasche
 category: petit-bateau
 kurz: "In Regensburg führt das Fachgeschäft Traumland in der Altstadt Petit Bateau für Babys, Kinder und Damen. Der Laden lohnt sich vor allem bei Größenfragen, Geschenken und der Erstausstattung, weil Sie anfassen, anprobieren und sich beraten lassen können."
 date: 2026-11-04

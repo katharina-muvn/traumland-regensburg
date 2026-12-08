@@ -111,6 +111,8 @@ p { margin: 0; }
 .cat-mama { --c: #5e2f44; --cb: #f0dde5; }
 .cat-pflege { --c: #1f4273; --cb: #dbe6f4; }
 .cat-erstausstattung { --c: #4d3f12; --cb: #efe7cf; }
+.cat-anlaesse { --c: #1d4f4a; --cb: #d6ebe7; }
+.cat-kleinkind { --c: #433878; --cb: #e3dff3; }
 
 /* Forms */
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; }
@@ -140,4 +142,13 @@ p { margin: 0; }
   .wrap { padding: 0 20px; }
   .prose { font-size: 18px; }
   .prose h2 { font-size: 30px; }
+}
+
+/* Infografiken im Ratgeber */
+.prose .grafik, .grafik { margin: 36px 0; border: 1px solid var(--line); background: #f3eee5; }
+.grafik svg { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .prose .grafik, .grafik { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-left: -20px; margin-right: -20px; border-left: 0; border-right: 0; }
+  .grafik svg { min-width: 660px; }
+  .grafik::after { content: 'Zum Ansehen seitlich wischen'; display: block; font-size: 13px; color: var(--ink-soft); padding: 6px 20px 10px; position: sticky; left: 0; }
 }
