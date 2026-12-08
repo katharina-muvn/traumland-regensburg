@@ -46,3 +46,14 @@ export const reviews = [
 ];
 
 export const dayNames = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+
+// Marken: logo = Pfad unter /public, z. B. '/images/marken/mamelo.svg'. Ohne Logo wird der Name gezeigt.
+export const brands: { name: string; logo?: string; main?: boolean }[] = [
+  { name: 'Petit Bateau', main: true },
+  { name: '[Marke 2]' },
+  { name: '[Marke 3]' },
+  { name: '[Marke 4]' },
+  { name: '[Marke 5]' },
+  { name: '[Marke 6]' },
+  { name: '[Marke 7]' },
+];

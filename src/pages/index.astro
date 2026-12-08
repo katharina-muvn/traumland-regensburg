@@ -4,22 +4,22 @@ import Reviews from '../components/Reviews.astro';
 import Visit from '../components/Visit.astro';
 import { getCollection } from 'astro:content';
 import { categories } from '../content.config';
-import { shop, waLink } from '../data/shop';
+import { shop, waLink, brands } from '../data/shop';
 
 const posts = (await getCollection('ratgeber'))
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.date - +a.data.date)
   .slice(0, 3);
 
 const looks = [
-  { img: 'bb_h26_l25.jpg', title: 'Bluse mit Herzen und Cordshorts', tag: 'Baby' },
-  { img: 'bb_h26_l26.jpg', title: 'Rotes Strickkleid', tag: 'Baby' },
-  { img: 'fi_h26_l14.jpg', title: 'Cardigan mit Schleifen', tag: 'Mädchen' },
-  { img: 'ga_h26_l13.jpg', title: 'Strickjacke in Marine', tag: 'Jungen' },
-  { img: 'look_noel_bebe.jpg', title: 'Pullover mit Tannen', tag: 'Baby' },
-  { img: 'cat_pyj.jpg', title: 'Schlafanzug für die Feiertage', tag: 'Kinder' },
+  { img: 'basics-bodys.jpg', title: 'Wickelbodys und alles für den Start', tag: 'Starter fürs Baby' },
+  { img: 'strick-set.jpg', title: 'Geschenke zur Geburt, liebevoll verpackt', tag: 'Geschenke' },
+  { img: 'schlafsack-set.jpg', title: 'Schlafsäcke und Sets für ruhige Nächte', tag: 'Schlafen' },
+  { img: 'cat_culottes.jpg', title: 'Unterwäsche, Bodys und Shirts', tag: 'Basics für jeden Tag' },
+  { img: 'schlafanzug.jpg', title: 'Weiche Schlafanzüge aus Baumwolle', tag: 'Schlafanzüge' },
+  { img: 'ga_h26_l13.jpg', title: 'Strick und Ringel für kalte Tage', tag: 'Aktuelle Saison' },
 ];
 const ranges = [
-  { name: 'Baby und Neugeborene', meta: '0 bis 36 Monate', img: 'cat_pull.jpg', text: 'Bodys, Strampler, Schlafanzüge und die erste Ausstattung aus Baumwolle.' },
+  { name: 'Baby und Neugeborene', meta: '0 bis 36 Monate', img: 'basics-bodys.jpg', text: 'Bodys, Strampler, Schlafanzüge und die erste Ausstattung aus Baumwolle.' },
   { name: 'Mädchen', meta: '2 bis 14 Jahre', img: 'cat_robe.jpg', text: 'Kleider, Strick, Ringelshirts und Unterwäsche für jeden Tag.' },
   { name: 'Jungen', meta: '2 bis 14 Jahre', img: 'ga_h26_l13.jpg', text: 'Marinière, Strickjacken, Pyjamas und robuste Basics.' },
   { name: 'Nachtwäsche für Damen', meta: 'Petit Bateau', img: 'cat_culottes.jpg', text: 'Weiche Baumwolle für erholsame Nächte, auch in der Stillzeit.' },
@@ -40,7 +40,7 @@ const faq = {
   <!-- HERO -->
   <section class="hero">
     <div class="hero-media">
-      <div class="hero-img"><img src="/images/cat_pyj.jpg" alt="Kind im Petit Bateau Schlafanzug" fetchpriority="high" /></div>
+      <div class="hero-img"><img src="/images/strick-set.jpg" alt="Lachendes Baby im Strickanzug von Petit Bateau" fetchpriority="high" /></div>
       <div class="hero-img"><img src="/images/cat_robe.jpg" alt="Mädchen im Tüllkleid von Petit Bateau" /></div>
     </div>
     <div class="hero-card">
@@ -65,7 +65,7 @@ const faq = {
   <!-- BRIEF -->
   <section class="wrap letter" id="ueber-uns">
     <div class="letter-img reveal">
-      <div class="frame zoom"><img src="/images/cat_culottes.jpg" alt="Gestapelte Baumwollwäsche von Petit Bateau" loading="lazy" /></div>
+      <figure class="frame petra"><img src="/images/petra-krenn.jpg" alt="Petra Krenn, Inhaberin von Traumland Regensburg" loading="lazy" /><figcaption class="cap">Petra Krenn, Inhaberin</figcaption></figure>
     </div>
     <div class="letter-text">
       <p class="cap reveal">Ein paar Worte vorab</p>
@@ -82,8 +82,8 @@ const faq = {
   <section class="looks" aria-labelledby="looks-h">
     <div class="wrap looks-head">
       <div>
-        <p class="cap reveal">Herbst und Winter 2026</p>
-        <h2 id="looks-h" class="reveal reveal-d1">Gerade im Laden</h2>
+        <p class="cap reveal">Immer bei uns im Laden</p>
+        <h2 id="looks-h" class="reveal reveal-d1">Für jeden Anlass das Richtige</h2>
       </div>
       <div class="looks-nav">
         <button type="button" class="arrow" data-dir="-1" aria-label="Zurück">←</button>
@@ -93,15 +93,15 @@ const faq = {
     <div class="looks-track" id="looks-track" tabindex="0" aria-label="Aktuelle Teile im Laden">
       {looks.map((l, i) => (
         <figure class={`look reveal reveal-d${(i % 4) + 1}`}>
-          <a href={waLink(`Hallo Traumland-Team, habt ihr „${l.title}“ in Größe … vorrätig?`)} target="_blank" rel="noopener" class="look-link">
+          <a href={waLink(`Hallo Traumland-Team, ich interessiere mich für: ${l.tag}. Alter bzw. Größe: …`)} target="_blank" rel="noopener" class="look-link">
             <div class="zoom"><img src={`/images/${l.img}`} alt={l.title} loading="lazy" /></div>
-            <span class="look-ask">Größe anfragen</span>
+            <span class="look-ask">Im Laden anfragen</span>
           </a>
           <figcaption><span class="cap">{l.tag}</span>{l.title}</figcaption>
         </figure>
       ))}
     </div>
-    <p class="wrap looks-note reveal">Alle Teile gibt es zum Anprobieren im Laden. Fragen Sie vorab per Nachricht nach Größe und Verfügbarkeit, wir legen es gern zurück.</p>
+    <p class="wrap looks-note reveal">Dazu Kleinigkeiten und Mitbringsel, Socken, Mützen und Accessoires. Fragen Sie vorab per Nachricht nach Größe und Verfügbarkeit, wir legen es gern zurück.</p>
   </section>
 
   <!-- SORTIMENT -->
@@ -123,6 +123,26 @@ const faq = {
     </div>
     <div class="range-visual reveal reveal-d2">
       {ranges.map((r, i) => <img src={`/images/${r.img}`} alt={r.name} class={i === 0 ? 'is-on' : ''} loading="lazy" />)}
+    </div>
+  </section>
+
+  <!-- MARKEN -->
+  <section class="brands" aria-labelledby="brands-h">
+    <div class="wrap">
+      <div class="brands-head">
+        <div>
+          <p class="cap reveal">Ausgesucht von unserem Team</p>
+          <h2 id="brands-h" class="reveal reveal-d1">Unsere Marken</h2>
+        </div>
+        <p class="muted reveal reveal-d2">Petit Bateau ist unser Herzstück. Daneben führen wir Marken, die wir selbst geprüft haben und hinter deren Qualität wir stehen.</p>
+      </div>
+      <div class="brands-grid">
+        {brands.map((b, i) => (
+          <div class={`brand reveal reveal-d${(i % 4) + 1} ${b.main ? 'brand-main' : ''}`}>
+            {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span class="brand-name">{b.name}</span>}
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -193,6 +213,9 @@ const faq = {
   .letter { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; padding-top: 110px; padding-bottom: 110px; align-items: center; }
   .frame { border: 1px solid var(--line); padding: 14px; background: #fffdf8; }
   .frame img { width: 100%; height: 520px; object-fit: cover; }
+  .petra { margin: 0; }
+  .petra img { filter: grayscale(1) contrast(1.05); object-position: center 20%; transition: filter .8s var(--ease); }
+  .petra figcaption { margin-top: 12px; text-align: center; color: var(--ink-soft); }
   .letter-text h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 16px 0 28px; }
   .letter-text p:not(.cap):not(.sign) { font-size: 20px; line-height: 1.8; color: #343a4d; margin-bottom: 18px; max-width: 640px; }
   .sign { font-family: var(--serif); font-style: italic; font-size: 40px; margin-top: 26px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
@@ -226,6 +249,20 @@ const faq = {
   .range-visual { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); padding: 14px; background: #fffdf8; }
   .range-visual img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .7s var(--ease), transform 1.2s var(--ease); }
   .range-visual img.is-on { opacity: 1; transform: none; }
+
+  .brands { border-top: 1px solid var(--line); padding: 100px 0; }
+  .brands-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 44px; flex-wrap: wrap; }
+  .brands-head h2 { font-size: clamp(36px, 3.6vw, 48px); margin-top: 10px; }
+  .brands-head p.muted { max-width: 520px; font-size: 17px; }
+  .brands-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .brand { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 150px; display: flex; align-items: center; justify-content: center; padding: 28px; background: transparent; transition: background .4s var(--ease); }
+  .brand:hover { background: #fffdf8; }
+  .brand img { max-height: 64px; max-width: 80%; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .4s, opacity .4s; }
+  .brand:hover img { filter: none; opacity: 1; }
+  .brand-name { font-family: var(--serif); font-size: 26px; color: var(--ink-soft); }
+  .brand-main { grid-column: span 2; }
+  .brand-main .brand-name { font-size: 40px; color: var(--ink); }
+  @media (max-width: 760px) { .brands-grid { grid-template-columns: 1fr 1fr; } .brand-main { grid-column: span 2; } }
 
   .service { background: var(--ink); color: var(--paper); padding: 110px 0; }
   .service h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 12px 0 56px; }
