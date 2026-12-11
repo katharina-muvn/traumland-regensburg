@@ -26,7 +26,7 @@ export const shop = {
   // Öffnungszeiten. Format: [Tag 0=So..6=Sa] -> [["10:00","13:00"],["14:00","18:00"]]
   // [] = geschlossen. Fehlt ein Tag ganz, steht dort "Zeiten bitte telefonisch erfragen".
   // Stand 10.12.2026 laut Petra: Mo, Di, Mi, Fr mit Mittagspause 13–14 Uhr, Do durchgehend.
-  // TODO: Samstag und Ende am Donnerstag von Petra bestätigen lassen.
+  // Samstag 10–16 Uhr wie im Google-Profil (bestätigt 11.12.2026).
   hours: {
     0: [],
     1: [['10:00', '13:00'], ['14:00', '18:00']],
@@ -34,6 +34,7 @@ export const shop = {
     3: [['10:00', '13:00'], ['14:00', '18:00']],
     4: [['10:00', '18:00']],
     5: [['10:00', '13:00'], ['14:00', '18:00']],
+    6: [['10:00', '16:00']],
   } as null | Record<number, [string, string][]>,
 };
 
