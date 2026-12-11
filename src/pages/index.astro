@@ -36,8 +36,8 @@ const faq = {
 };
 ---
 <Base
-  title="Traumland Regensburg · Petit Bateau Fachgeschäft für Kinderwäsche in der Altstadt"
-  description="Kinderwäsche und Kindermode von Petit Bateau in der Regensburger Altstadt. Seit 30 Jahren persönliche Beratung für Baby, Kinder und Damen-Nachtwäsche. Fröhliche-Türken-Straße 3."
+  title="Kindermode und Babyausstattung in Regensburg · Traumland, Petit Bateau in der Altstadt"
+  description="Kindermode, Babyausstattung und Geschenke zur Geburt in der Regensburger Altstadt: Petit Bateau, Lille Toni, mamelo und mehr. Seit 30 Jahren persönliche Beratung bei Traumland, Fröhliche-Türken-Straße 3."
   schema={[faq]}
 >
   <!-- HERO -->
@@ -48,8 +48,8 @@ const faq = {
     </div>
     <div class="hero-card">
       <p class="cap">{shop.street} · Regensburg</p>
-      <h1>Französische Kindermode, mitten in der Altstadt</h1>
-      <p class="hero-lead">Petit Bateau Fachgeschäft seit dreißig Jahren. Kommen Sie vorbei, wir nehmen uns Zeit für Sie.</p>
+      <h1>Kindermode und Babyausstattung, mitten in der Regensburger Altstadt</h1>
+      <p class="hero-lead">Französische Kinderwäsche von Petit Bateau, Merino, Kaschmir und Geschenke zur Geburt. Seit dreißig Jahren nehmen wir uns Zeit für Sie.</p>
       <div class="hero-ctas">
         <a class="btn btn-solid" href="/termin">Beratung buchen</a>
         <a class="btn btn-ghost" href={shop.mapsUrl} target="_blank" rel="noopener">Route planen</a>
@@ -105,7 +105,7 @@ const faq = {
     <div class="wrap looks-head">
       <div>
         <p class="cap reveal">Immer bei uns im Laden</p>
-        <h2 id="looks-h" class="reveal reveal-d1">Für jeden Anlass das Richtige</h2>
+        <h2 id="looks-h" class="reveal reveal-d1">Babyausstattung und Geschenke zur Geburt</h2>
       </div>
       <div class="looks-nav">
         <button type="button" class="arrow" data-dir="-1" aria-label="Zurück">←</button>
@@ -130,7 +130,7 @@ const faq = {
   <section class="wrap range" id="sortiment">
     <div class="range-list">
       <p class="cap reveal">Im Laden</p>
-      <h2 class="reveal reveal-d1">Unser Sortiment</h2>
+      <h2 class="reveal reveal-d1">Unser Sortiment: Kindermode von 0 bis 14 Jahren</h2>
       <ul>
         {ranges.map((r, i) => (
           <li class="reveal" data-img={`/images/${r.img}`}>
@@ -154,7 +154,7 @@ const faq = {
       <div class="brands-head">
         <div>
           <p class="cap reveal">Ausgesucht von unserem Team</p>
-          <h2 id="brands-h" class="reveal reveal-d1">Unsere Marken</h2>
+          <h2 id="brands-h" class="reveal reveal-d1">Unsere Marken in Regensburg</h2>
         </div>
         <p class="muted reveal reveal-d2">Petit Bateau ist unser Herzstück. Daneben führen wir Marken, die wir selbst geprüft haben und hinter deren Qualität wir stehen.</p>
       </div>
@@ -177,7 +177,7 @@ const faq = {
       <h2 class="reveal reveal-d1">Unser Service für Sie</h2>
       <div class="service-grid">
         <article class="reveal reveal-d1"><p class="cap num">01</p><h3>Erstausstattung mit Termin</h3><p>Eine halbe Stunde nur für Sie. Wir gehen gemeinsam durch, was ein Neugeborenes wirklich braucht und in welcher Größe.</p><a class="link-static" href="/termin">Termin anfragen</a></article>
-        <article class="reveal reveal-d2"><p class="cap num">02</p><h3>Geschenke, fertig verpackt</h3><p>Nennen Sie Anlass, Alter und Budget. Wir packen liebevoll ein, Sie holen in der Altstadt ab.</p><a class="link-static" href={waLink('Hallo Traumland-Team, ich suche ein Geschenk. Anlass: … Alter: … Budget: …')} target="_blank" rel="noopener">Geschenk anfragen</a></article>
+        <article class="reveal reveal-d2"><p class="cap num">02</p><h3>Geschenke zur Geburt, fertig verpackt</h3><p>Nennen Sie Anlass, Alter und Budget. Wir packen liebevoll ein, Sie holen in der Altstadt ab.</p><a class="link-static" href={waLink('Hallo Traumland-Team, ich suche ein Geschenk. Anlass: … Alter: … Budget: …')} target="_blank" rel="noopener">Geschenk anfragen</a></article>
         <article class="reveal reveal-d3"><p class="cap num">03</p><h3>Geburtsliste mit Geschenketisch</h3><p>Sie suchen aus, was Ihr Baby braucht. Wir fotografieren alles und legen eine Liste an. Familie und Freunde wählen daraus in jeder Preisklasse, wir haken ab, und Sie bekommen genau Ihre Wünsche in der passenden Größe.</p><a class="link-static" href="/ratgeber/geburtsliste-wunschliste">So funktioniert es</a></article>
         <article class="reveal reveal-d4"><p class="cap num">04</p><h3>Ehrliche Größenberatung</h3><p>Petit Bateau fällt kleiner aus als deutsche Größen. Wir zeigen Ihnen, was heute passt und im Frühjahr noch sitzt.</p><a class="link-static" href="/ratgeber/petit-bateau-groessen">Zum Größenratgeber</a></article>
         <article class="reveal reveal-d1"><p class="cap num">05</p><h3>Bestellen per Telefon</h3><p>Sagen Sie uns Artikel und Größe, wir schicken an Ihre Adresse. Gutscheine zahlen Sie per PayPal oder Überweisung, wir versenden sie in einer schönen Karte.</p><a class="link-static" href={`tel:${shop.phoneIntl}`}>Anrufen</a></article>
