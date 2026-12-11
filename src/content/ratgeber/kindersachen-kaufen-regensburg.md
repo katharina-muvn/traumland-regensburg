@@ -34,4 +34,4 @@ Manche Fragen brauchen Zeit, etwa die Erstausstattung. Viele Fachgeschäfte, auc
 
 ## Traumland in der Altstadt
 
-Wir sind ein Petit-Bateau-Fachgeschäft in der Fröhliche-Türken-Straße 3. Unser Team aus Müttern und Großmüttern berät seit 30 Jahren. Mehr dazu im Beitrag [Petit Bateau in Regensburg kaufen](/ratgeber/petit-bateau-regensburg-kaufen).
+Wir sind ein Petit-Bateau-Fachgeschäft in der Fröhliche-Türken-Straße 3. Unser Team aus Müttern und Großmüttern berät seit 35 Jahren. Mehr dazu im Beitrag [Petit Bateau in Regensburg kaufen](/ratgeber/petit-bateau-regensburg-kaufen).

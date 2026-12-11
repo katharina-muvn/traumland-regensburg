@@ -23,8 +23,8 @@ const looks = [
 ];
 const ranges = [
   { name: 'Baby und Neugeborene', meta: '0 bis 36 Monate', img: 'basics-bodys.jpg', text: 'Bodys, Strampler, Schlafanzüge und die erste Ausstattung aus Baumwolle.' },
-  { name: 'Mädchen', meta: '2 bis 14 Jahre', img: 'cat_robe.jpg', text: 'Kleider, Strick, Ringelshirts und Unterwäsche für jeden Tag.' },
-  { name: 'Jungen', meta: '2 bis 14 Jahre', img: 'ga_h26_l13.jpg', text: 'Marinière, Strickjacken, Pyjamas und robuste Basics.' },
+  { name: 'Mädchen', meta: '4 bis 12 Jahre', img: 'cat_robe.jpg', text: 'Kleider, Strick und Ringelshirts von 4 bis 12 Jahren. Wäsche und Schlafanzüge auch in 14, 16 und 18 Jahren.' },
+  { name: 'Jungen', meta: '4 bis 12 Jahre', img: 'ga_h26_l13.jpg', text: 'Marinière, Strickjacken und robuste Basics von 4 bis 12 Jahren. Wäsche und Schlafanzüge auch in 14, 16 und 18 Jahren.' },
   { name: 'Nachtwäsche für Damen', meta: 'Petit Bateau', img: 'cat_culottes.jpg', text: 'Weiche Baumwolle für erholsame Nächte, auch in der Stillzeit.' },
 ];
 const faq = {
@@ -37,7 +37,7 @@ const faq = {
 ---
 <Base
   title="Kindermode und Babyausstattung in Regensburg · Traumland, Petit Bateau in der Altstadt"
-  description="Kindermode, Babyausstattung und Geschenke zur Geburt in der Regensburger Altstadt: Petit Bateau, Lille Toni, mamelo und mehr. Seit 30 Jahren persönliche Beratung bei Traumland, Fröhliche-Türken-Straße 3."
+  description="Kindermode, Babyausstattung und Geschenke zur Geburt in der Regensburger Altstadt: Petit Bateau, Lille Toni, mamelo und mehr. Seit 35 Jahren persönliche Beratung bei Traumland, Fröhliche-Türken-Straße 3."
   schema={[faq]}
 >
   <!-- HERO -->
@@ -49,7 +49,7 @@ const faq = {
     <div class="hero-card">
       <p class="cap">{shop.street} · Regensburg</p>
       <h1>Kindermode und Babyausstattung, mitten in der Regensburger Altstadt</h1>
-      <p class="hero-lead">Französische Kinderwäsche von Petit Bateau, Merino, Kaschmir und Geschenke zur Geburt. Seit dreißig Jahren nehmen wir uns Zeit für Sie.</p>
+      <p class="hero-lead">Französische Kinderwäsche von Petit Bateau, Merino, Kaschmir und Geschenke zur Geburt. Seit fünfunddreißig Jahren nehmen wir uns Zeit für Sie.</p>
       <div class="hero-ctas">
         <a class="btn btn-solid" href="/termin">Beratung buchen</a>
         <a class="btn btn-ghost" href={shop.mapsUrl} target="_blank" rel="noopener">Route planen</a>
@@ -60,7 +60,7 @@ const faq = {
   <div class="wrap trust reveal">
     <p class="cap">Petit Bateau Fachgeschäft</p>
     <span aria-hidden="true">·</span>
-    <p class="cap">Seit 30 Jahren in der Altstadt</p>
+    <p class="cap">Seit 35 Jahren in der Altstadt</p>
     <span aria-hidden="true">·</span>
     <a class="cap link" href={shop.reviewsUrl} target="_blank" rel="noopener">5,0 von 5 bei Google</a>
   </div>
@@ -92,7 +92,7 @@ const faq = {
     <div class="letter-text">
       <p class="cap reveal">Ein paar Worte vorab</p>
       <h2 class="reveal reveal-d1">Liebe Eltern, liebe Großeltern,</h2>
-      <p class="reveal reveal-d2">Traumland gibt es seit dreißig Jahren in der Fröhliche-Türken-Straße. Manche Kundinnen kamen schon als Kind mit ihrer Mutter zu uns. Heute stehen sie mit dem eigenen Baby im Laden, und das freut uns mehr als jede neue Kollektion.</p>
+      <p class="reveal reveal-d2">Traumland gibt es seit fünfunddreißig Jahren in der Fröhliche-Türken-Straße. Manche Kundinnen kamen schon als Kind mit ihrer Mutter zu uns. Heute stehen sie mit dem eigenen Baby im Laden, und das freut uns mehr als jede neue Kollektion.</p>
       <p class="reveal reveal-d2">Bei uns berät Sie ein Team aus Müttern und Großmüttern, die seit vielen Jahren mit Kinderwäsche arbeiten. Wir wissen, was ein Body nach unzähligen Wäschen aushalten muss. Und wir sagen ehrlich, wann die größere Größe klüger ist.</p>
       <p class="reveal reveal-d3">Ich selbst bin Mutter von drei Kindern und führe Traumland mit ganzem Herzen. Petit Bateau begleitet uns dabei, weil diese Wäsche hält, was sie verspricht.</p>
       <p class="reveal reveal-d3">Kommen Sie vorbei, auf einen Espresso und eine ehrliche Beratung.</p>
@@ -130,7 +130,7 @@ const faq = {
   <section class="wrap range" id="sortiment">
     <div class="range-list">
       <p class="cap reveal">Im Laden</p>
-      <h2 class="reveal reveal-d1">Unser Sortiment: Kindermode von 0 bis 14 Jahren</h2>
+      <h2 class="reveal reveal-d1">Unser Sortiment: Kindermode von 0 bis 12 Jahren, Wäsche bis 18</h2>
       <ul>
         {ranges.map((r, i) => (
           <li class="reveal" data-img={`/images/${r.img}`}>

@@ -1,5 +1,5 @@
 ---
-title: "Erstausstattung Kleidung: die Liste aus dreißig Jahren Erfahrung"
+title: "Erstausstattung Kleidung: die Liste aus fünfunddreißig Jahren Erfahrung"
 description: "Wie viele Bodys, Strampler und Schlafanzüge braucht ein Baby wirklich? Unsere Checkliste für die Erstausstattung, sortiert nach Größe und Jahreszeit."
 motif: body
 category: erstausstattung

@@ -39,7 +39,7 @@ export const pbFaq: { group: string; items: { q: string; a: string }[] }[] = [
   {
     group: 'Petit Bateau in Regensburg',
     items: [
-      { q: 'Wo kann ich Petit Bateau in Regensburg kaufen?', a: 'Bei Traumland, dem Fachgeschäft für Kinderwäsche in der Regensburger Altstadt, Fröhliche-Türken-Straße 3, 93047 Regensburg. Traumland führt Petit Bateau für Babys, Kinder und Damen und gibt es seit 30 Jahren.' },
+      { q: 'Wo kann ich Petit Bateau in Regensburg kaufen?', a: 'Bei Traumland, dem Fachgeschäft für Kinderwäsche in der Regensburger Altstadt, Fröhliche-Türken-Straße 3, 93047 Regensburg. Traumland führt Petit Bateau für Babys, Kinder und Damen und gibt es seit 35 Jahren.' },
       { q: 'Kann ich Petit Bateau bei Traumland anprobieren und beraten lassen?', a: 'Ja, das ist der große Vorteil gegenüber dem Onlinekauf. Unser Team aus Müttern und Großmüttern mit langjähriger Erfahrung berät Sie zu Größe und Passform. Für Erstausstattung oder Geschenke können Sie einen Beratungstermin vereinbaren.' },
       { q: 'Welche Petit Bateau Teile eignen sich als Geschenk zur Geburt?', a: 'Beliebt sind Bodys im Set, ein Strampler, ein Schlafanzug oder eine Babymütze, gern in 3 oder 6 Monaten, damit das Geschenk nicht gleich zu klein ist. Bei Traumland stellen wir Geschenke nach Budget zusammen und verpacken sie liebevoll.' },
     ],

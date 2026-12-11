@@ -11,12 +11,12 @@ faq:
   - q: "Ist die Regensburger Altstadt kinderwagentauglich?"
     a: "Weitgehend ja. Planen Sie Kopfsteinpflaster und enge Gassen ein. Ein Kinderwagen mit größeren Rädern oder eine Trage macht es leichter."
   - q: "Wo parke ich mit Kindern nahe der Altstadt?"
-    a: "Für die südliche Altstadt rund um die Fröhliche-Türken-Straße liegt das Parkhaus Petersweg günstig, wenige Gehminuten entfernt."
+    a: "Für die südliche Altstadt rund um die Fröhliche-Türken-Straße liegen die Parkplätze am Petersweg und das Parkhaus Petersweg/Dachauplatz günstig. Bei einem Einkauf bei Traumland übernehmen wir das Parkticket für zwei Stunden."
 ---
 
 ## Anreise und Parken
 
-Regensburg hat ein dichtes Busnetz, und viele Linien halten am Rand der Altstadt. Mit dem Auto parken Sie am besten in einem der Parkhäuser. Für die südliche Altstadt, also auch zu uns in die Fröhliche-Türken-Straße, ist das Parkhaus Petersweg nur wenige Gehminuten entfernt.
+Regensburg hat ein dichtes Busnetz, und viele Linien halten am Rand der Altstadt. Mit dem Auto parken Sie am besten in einem der Parkhäuser. Für die südliche Altstadt, also auch zu uns in die Fröhliche-Türken-Straße, sind die Parkplätze am Petersweg und das Parkhaus Petersweg/Dachauplatz nur wenige Gehminuten entfernt. Wenn Sie bei uns einkaufen, übernehmen wir Ihr Parkticket für zwei Stunden.
 
 
 ![Altstadt für Familien](/grafik/altstadt-karte.svg)

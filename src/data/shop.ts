@@ -22,7 +22,7 @@ export const shop = {
   instagram: 'https://www.instagram.com/traumland_regensburg/',
   facebook: 'https://www.facebook.com/TraumlandRegensburg',
   rating: { value: 5.0, count: 7 },
-  years: 30,
+  years: 35,
   // Öffnungszeiten. Format: [Tag 0=So..6=Sa] -> [["10:00","13:00"],["14:00","18:00"]]
   // [] = geschlossen. Fehlt ein Tag ganz, steht dort "Zeiten bitte telefonisch erfragen".
   // Stand 10.12.2026 laut Petra: Mo, Di, Mi, Fr mit Mittagspause 13–14 Uhr, Do durchgehend.
@@ -36,6 +36,8 @@ export const shop = {
     5: [['10:00', '13:00'], ['14:00', '18:00']],
     6: [['10:00', '16:00']],
   } as null | Record<number, [string, string][]>,
+  // Hinweis unter den Öffnungszeiten, z. B. Sonderzeiten. Leer lassen, wenn es keinen gibt.
+  hoursNote: new Date() <= new Date('2026-12-20') ? 'An den Weihnachtssamstagen haben wir von 10 bis 18 Uhr für Sie geöffnet.' : '',
 };
 
 export const waLink = (text: string) =>
@@ -76,6 +78,12 @@ export const news: { cap: string; title: string; text: string; bis: string }[] =
     title: '20 % auf Winterjacken und Schneeanzüge',
     text: 'Solange der Vorrat reicht. Fragen Sie gern vorab nach Ihrer Größe.',
     bis: '2027-02-28',
+  },
+  {
+    cap: 'Weihnachtssamstage',
+    title: 'Samstags bis 18 Uhr geöffnet',
+    text: 'An den Samstagen vor Weihnachten sind wir von 10 bis 18 Uhr für Sie da. Bei einem Einkauf übernehmen wir Ihr Parkticket für zwei Stunden.',
+    bis: '2026-12-20',
   },
   {
     cap: 'Am Samstag vor Weihnachten',

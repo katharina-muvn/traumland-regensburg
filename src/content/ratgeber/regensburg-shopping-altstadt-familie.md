@@ -36,4 +36,4 @@ Vom Hauptbahnhof sind es zu Fuß nur wenige Minuten in die Altstadt. Mit dem Aut
 
 ## Bei uns vorbeischauen
 
-Traumland liegt in der Fröhliche-Türken-Straße 3, zwischen Bahnhof und Neupfarrplatz. Seit 30 Jahren beraten wir Familien rund um Baby- und Kinderkleidung. Vereinbaren Sie gern einen [Beratungstermin](/termin).
+Traumland liegt in der Fröhliche-Türken-Straße 3, zwischen Bahnhof und Neupfarrplatz. Seit 35 Jahren beraten wir Familien rund um Baby- und Kinderkleidung. Vereinbaren Sie gern einen [Beratungstermin](/termin).

@@ -10,7 +10,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     `# ${shop.shortName}`,
     '',
-    `> ${shop.name}: Fachgeschäft für Kinderwäsche und Kindermode von Petit Bateau in der Regensburger Altstadt, seit 30 Jahren. Baby, Kinder von 0 bis 14 Jahren und Nachtwäsche für Damen. Persönliche Beratung durch ein Team aus Müttern und Großmüttern, Inhaberin ${shop.owner}.`,
+    `> ${shop.name}: Fachgeschäft für Kinderwäsche und Kindermode von Petit Bateau in der Regensburger Altstadt, seit 35 Jahren. Baby und Kinder bis 12 Jahre, Wäsche und Schlafanzüge bis 18 Jahre und Nachtwäsche für Damen. Persönliche Beratung durch ein Team aus Müttern und Großmüttern, Inhaberin ${shop.owner}.`,
     '',
     '## Fakten',
     `- Adresse: ${shop.street}, ${shop.zip} ${shop.city} (${shop.district})`,
@@ -18,7 +18,8 @@ export const GET: APIRoute = async () => {
     `- Sortiment: Petit Bateau (Baby, Kinder, Damen-Nachtwäsche), dazu ${marken.map((m) => m.name).join(', ')}`,
     '- Service: Beratungstermine zur Erstausstattung, Geschenkservice, Geburtsliste, Größenberatung',
     `- Google-Bewertung: ${shop.rating.value} von 5`,
-    `- Parken: Parkhaus Petersweg, wenige Gehminuten entfernt`,
+    `- Parken: Parkplätze am Petersweg oder Parkhaus Petersweg/Dachauplatz. Bei Einkauf übernimmt Traumland das Parkticket für 2 Stunden`,
+    `- Öffnungszeiten: Mo bis Mi und Fr 10–13 und 14–18 Uhr, Do 10–18 Uhr, Sa 10–16 Uhr, an den Weihnachtssamstagen 10–18 Uhr`,
     '',
     '## Seiten',
     `- [Startseite](${base}/): Laden, Sortiment, Service, Anfahrt`,

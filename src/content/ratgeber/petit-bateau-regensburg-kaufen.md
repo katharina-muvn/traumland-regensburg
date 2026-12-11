@@ -10,14 +10,14 @@ image: /images/ga_h26_l13.jpg
 minutes: 4
 faq:
   - q: "Gibt es einen Petit Bateau Laden in Regensburg?"
-    a: "Ja. Traumland in der Fröhliche-Türken-Straße 3 ist das Fachgeschäft für Petit Bateau in der Regensburger Altstadt und besteht seit 30 Jahren."
+    a: "Ja. Traumland in der Fröhliche-Türken-Straße 3 ist das Fachgeschäft für Petit Bateau in der Regensburger Altstadt und besteht seit 35 Jahren."
   - q: "Führt Traumland nur Petit Bateau?"
     a: "Petit Bateau ist das Herzstück des Sortiments. Dazu kommen ausgesuchte weitere Marken und Nachtwäsche für Damen."
 ---
 
 ## Wo gibt es Petit Bateau in Regensburg?
 
-Bei Traumland, dem Fachgeschäft für Kinderwäsche in der Regensburger Altstadt. Sie finden uns in der Fröhliche-Türken-Straße 3, wenige Gehminuten vom Parkhaus Petersweg. Den Laden gibt es seit dreißig Jahren, Petit Bateau ist unser Herzstück.
+Bei Traumland, dem Fachgeschäft für Kinderwäsche in der Regensburger Altstadt. Sie finden uns in der Fröhliche-Türken-Straße 3, wenige Gehminuten vom Parkhaus Petersweg/Dachauplatz. Bei einem Einkauf übernehmen wir Ihr Parkticket für zwei Stunden. Den Laden gibt es seit fünfunddreißig Jahren, Petit Bateau ist unser Herzstück.
 
 ## Was bringt der Kauf im Laden?
 
