@@ -58,12 +58,14 @@ export const reviews = [
 export const dayNames = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
 // Marken: logo = Pfad unter /public, z. B. '/images/marken/mamelo.svg'. Ohne Logo wird der Name gezeigt.
-export const brands: { name: string; logo?: string; main?: boolean; text?: string }[] = [
-  { name: 'Petit Bateau', main: true },
-  { name: 'Lille Toni', logo: '/images/marken/lille-toni.svg', text: 'Merino zum Mitwachsen' },
-  { name: 'mamelo', logo: '/images/marken/mamelo.svg', text: 'Merino-Babyware zum Mitwachsen' },
-  { name: 'Halfen', logo: '/images/marken/halfen.svg', text: 'Walkanzüge und Walkjacken aus Deutschland' },
-  { name: 'aden + anais', logo: '/images/marken/aden-anais.svg', text: 'Mulltücher' },
+export const brands: { name: string; logo?: string; main?: boolean; text?: string; href?: string }[] = [
+  { name: 'Petit Bateau', logo: '/images/marken/petit-bateau.svg', main: true, text: 'Französische Kinderwäsche seit 1893', href: '/petit-bateau' },
+  { name: 'Lille Toni', href: '/marken/lille-toni', logo: '/images/marken/lille-toni.svg', text: 'Merino zum Mitwachsen' },
+  { name: 'mamelo', href: '/marken/mamelo', logo: '/images/marken/mamelo.svg', text: 'Merino-Babyware zum Mitwachsen' },
+  { name: 'Papa Lobster', href: '/marken/papa-lobster', logo: '/images/marken/papa-lobster.svg', text: 'Kaschmir für Babys und Kinder' },
+  { name: 'leevje', href: '/marken/leevje', logo: '/images/marken/leevje.svg', text: 'Zeitlose Kindermode aus Bio-Baumwolle' },
+  { name: 'Halfen', href: '/marken/halfen', logo: '/images/marken/halfen.svg', text: 'Walkanzüge und Walkjacken aus Deutschland' },
+  { name: 'aden + anais', href: '/marken/aden-anais', logo: '/images/marken/aden-anais.svg', text: 'Mulltücher' },
 ];
 
 // Aktuelles im Laden. Einträge verschwinden nach "bis" automatisch von der Seite.

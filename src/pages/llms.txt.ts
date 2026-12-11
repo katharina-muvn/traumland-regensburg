@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { shop } from '../data/shop';
 import { pbFaq } from '../data/faq';
+import { marken } from '../data/marken';
 
 export const GET: APIRoute = async () => {
   const posts = (await getCollection('ratgeber')).sort((a, b) => a.data.category.localeCompare(b.data.category));
@@ -14,7 +15,7 @@ export const GET: APIRoute = async () => {
     '## Fakten',
     `- Adresse: ${shop.street}, ${shop.zip} ${shop.city} (${shop.district})`,
     `- Telefon: ${shop.phone}`,
-    '- Sortiment: Petit Bateau (Baby, Kinder, Damen-Nachtwäsche) und ausgesuchte weitere Marken',
+    `- Sortiment: Petit Bateau (Baby, Kinder, Damen-Nachtwäsche), dazu ${marken.map((m) => m.name).join(', ')}`,
     '- Service: Beratungstermine zur Erstausstattung, Geschenkservice, Geburtsliste, Größenberatung',
     `- Google-Bewertung: ${shop.rating.value} von 5`,
     `- Parken: Parkhaus Petersweg, wenige Gehminuten entfernt`,
@@ -24,6 +25,10 @@ export const GET: APIRoute = async () => {
     `- [Petit Bateau FAQ](${base}/petit-bateau): ${pbFaq.flatMap((g) => g.items).length} Fragen zu Herkunft, Material, Größen und Pflege`,
     `- [Beratungstermin](${base}/termin): Termin für Erstausstattung, Geschenke, Taufe, Größen`,
     `- [Ratgeber](${base}/ratgeber): Beiträge für Eltern in Regensburg`,
+    '',
+    '## Marken in Regensburg',
+    `- [Petit Bateau](${base}/petit-bateau): Französische Kinderwäsche seit 1893, Herzstück des Ladens`,
+    ...marken.map((m) => `- [${m.name}](${base}/marken/${m.slug}): ${m.kurz}`),
     '',
     '## Ratgeber',
     ...posts.map((p) => `- [${p.data.title}](${base}/ratgeber/${p.id}): ${p.data.kurz}`),

@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { marken } from '../../data/marken';
+import { shop, waLink } from '../../data/shop';
+
+export function getStaticPaths() {
+  return marken.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const base = 'https://www.traumland-regensburg.de';
+const url = `${base}/marken/${m.slug}`;
+const posts = (await getCollection('ratgeber')).filter((p) => m.ratgeber.includes(p.id));
+const others = marken.filter((x) => x.slug !== m.slug);
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: m.seoTitle,
+    description: m.description,
+    url,
+    inLanguage: 'de-DE',
+    about: { '@type': 'Brand', name: m.name, logo: new URL(m.logo, Astro.site).toString() },
+    mainEntity: {
+      '@type': 'OfferCatalog',
+      name: `${m.name} bei Traumland Regensburg`,
+      itemListElement: [{ '@type': 'Offer', itemOffered: { '@type': 'Product', name: `${m.name}: ${m.tagline}`, brand: { '@type': 'Brand', name: m.name } }, availableAtOrFrom: { '@id': `${base}/#laden` } }],
+    },
+    isPartOf: { '@id': `${base}/#laden` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: m.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Start', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: 'Marken', item: `${base}/marken` },
+      { '@type': 'ListItem', position: 3, name: m.name, item: url },
+    ],
+  },
+];
+---
+<Base title={`${m.seoTitle} · Traumland`} description={m.description} schema={schema}>
+  <section class="wrap mh">
+    <p class="cap crumbs reveal"><a class="link" href="/">Start</a> / <a class="link" href="/marken">Marken</a> / {m.name}</p>
+    <div class="mh-grid">
+      <div>
+        <p class="cap reveal reveal-d1">{m.tagline} · in Regensburg bei Traumland</p>
+        <h1 class="reveal reveal-d1">{m.name} in Regensburg</h1>
+        <div class="mk-kurz reveal reveal-d2">
+          <p class="cap">Kurz gesagt</p>
+          <p>{m.kurz}</p>
+        </div>
+      </div>
+      <div class="mh-logo reveal reveal-d2"><img src={m.logo} alt={`Logo ${m.name}`} /></div>
+    </div>
+    <dl class="facts reveal reveal-d3">
+      {m.facts.map(([k, v]) => <div><dt class="cap">{k}</dt><dd>{v}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="wrap mbody">
+    <div class="prose">
+      {m.sections.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p.map((t) => <p>{t}</p>)}
+        </>
+      ))}
+    </div>
+
+    <aside class="mk-cta">
+      <p class="cap">Traumland · {shop.street} · Regensburg</p>
+      <p class="mk-cta-h">{m.name} vorab anfragen</p>
+      <p class="muted">Schreiben Sie uns, was Sie suchen. Wir sagen Ihnen, welche Farben und Größen da sind, und legen es gern zurück.</p>
+      <div class="mk-btns">
+        <a class="btn btn-solid" href={waLink(`Hallo Traumland-Team, ich interessiere mich für ${m.name}. Artikel bzw. Größe: …`)} target="_blank" rel="noopener">Nachricht schreiben</a>
+        <a class="btn btn-ghost" href={`tel:${shop.phoneIntl}`}>{shop.phone}</a>
+      </div>
+    </aside>
+
+    <section class="mk-faq">
+      <h2>Häufige Fragen zu {m.name}</h2>
+      {m.faq.map((f) => (
+        <details class="acc">
+          <summary><h3>{f.q}</h3><span class="plus" aria-hidden="true"></span></summary>
+          <p class="acc-a">{f.a}</p>
+        </details>
+      ))}
+    </section>
+
+    {posts.length > 0 && (
+      <section class="mk-rel">
+        <h2>Passend aus unserem Ratgeber</h2>
+        <ul>
+          {posts.map((p) => <li><a class="link" href={`/ratgeber/${p.id}`}>{p.data.title}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <section class="mk-rel">
+      <h2>Weitere Marken bei Traumland</h2>
+      <ul class="mk-others">
+        <li><a class="link" href="/petit-bateau">Petit Bateau</a></li>
+        {others.map((o) => <li><a class="link" href={`/marken/${o.slug}`}>{o.name}</a></li>)}
+      </ul>
+    </section>
+
+    <p class="mk-src">Quellen: {m.sources.map((s, i) => <>{i > 0 && ' · '}<a class="link" href={s.url} target="_blank" rel="noopener">{s.label}</a></>)}. Logos und Markennamen gehören den jeweiligen Herstellern.</p>
+  </section>
+</Base>
+
+<style>
+  .mh { padding-top: 70px; padding-bottom: 30px; max-width: 1100px; }
+  .crumbs { margin-bottom: 28px; }
+  .mh-grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+  .mh h1 { font-size: clamp(40px, 4.4vw, 60px); margin: 14px 0 30px; }
+  .mh-logo { border: 1px solid var(--line); background: #fffdf8; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 40px; }
+  .mh-logo img { max-width: 100%; max-height: 150px; object-fit: contain; }
+  .mk-kurz { border: 1px solid var(--ink); background: #fffdf8; padding: 26px 30px; }
+  .mk-kurz p:not(.cap) { font-size: 19px; margin-top: 10px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin-top: 48px; }
+  .facts div { padding: 20px 20px 20px 0; border-bottom: 1px solid var(--line); }
+  .facts dd { margin: 8px 0 0; font-size: 17px; }
+  .mbody { max-width: 1100px; padding-bottom: 100px; }
+  .mbody .prose { max-width: 760px; }
+  .mk-cta { border: 1px solid var(--ink); background: #fffdf8; padding: 34px; margin: 56px 0; max-width: 760px; }
+  .mk-cta-h { font-family: var(--serif); font-size: 32px; margin: 8px 0; }
+  .mk-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+  .mk-faq, .mk-rel { max-width: 760px; margin-top: 56px; }
+  .mk-faq h2, .mk-rel h2 { font-size: 32px; margin-bottom: 12px; }
+  .mk-rel ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 18px; }
+  .mk-others { flex-direction: row !important; flex-wrap: wrap; gap: 12px 28px !important; }
+  .mk-src { max-width: 760px; font-size: 13px; color: var(--ink-soft); margin-top: 56px; }
+  .acc { border-bottom: 1px solid var(--line); }
+  .acc summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 0; cursor: pointer; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc h3 { font-size: 22px; font-weight: 500; transition: color .3s; }
+  .acc summary:hover h3 { color: var(--accent); }
+  .plus { width: 16px; height: 16px; position: relative; flex: none; }
+  .plus::before, .plus::after { content: ''; position: absolute; background: var(--ink); left: 0; right: 0; top: 7.5px; height: 1px; transition: transform .35s var(--ease); }
+  .plus::after { transform: rotate(90deg); }
+  .acc[open] .plus::after { transform: rotate(0); }
+  .acc-a { padding: 0 0 22px; color: #343a4d; font-size: 18px; }
+  @media (max-width: 860px) {
+    .mh-grid { grid-template-columns: 1fr; gap: 28px; }
+    .mh-logo { aspect-ratio: auto; height: 180px; order: -1; }
+    .facts { grid-template-columns: 1fr 1fr; }
+  }
+</style>

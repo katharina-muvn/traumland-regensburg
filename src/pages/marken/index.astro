@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import { marken } from '../../data/marken';
+
+const base = 'https://www.traumland-regensburg.de';
+const all = [
+  { href: '/petit-bateau', name: 'Petit Bateau', logo: '/images/marken/petit-bateau.svg', tagline: 'Französische Kinderwäsche seit 1893' },
+  ...marken.map((m) => ({ href: `/marken/${m.slug}`, name: m.name, logo: m.logo, tagline: m.tagline })),
+];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Marken bei Traumland Regensburg',
+    itemListElement: all.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, url: `${base}${b.href}` })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Start', item: `${base}/` },
+      { '@type': 'ListItem', position: 2, name: 'Marken', item: `${base}/marken` },
+    ],
+  },
+];
+---
+<Base
+  title="Unsere Marken: Petit Bateau, Lille Toni, mamelo und mehr in Regensburg · Traumland"
+  description="Diese Marken führt Traumland in der Regensburger Altstadt: Petit Bateau, Lille Toni, mamelo, Papa Lobster, leevje, Halfen und aden + anais. Mit Beratung im Laden."
+  schema={schema}
+>
+  <section class="wrap mi">
+    <p class="cap reveal"><a class="link" href="/">Start</a> / Marken</p>
+    <h1 class="reveal reveal-d1">Unsere Marken in Regensburg</h1>
+    <p class="muted reveal reveal-d2 mi-lead">Petit Bateau ist unser Herzstück. Daneben führen wir Marken, die wir selbst geprüft haben: Merino zum Mitwachsen, Kaschmir, Wollwalk und Musselin. Alle finden Sie bei uns in der Fröhliche-Türken-Straße 3 in der Altstadt.</p>
+    <div class="mi-grid">
+      {all.map((b, i) => (
+        <a class={`mi-item reveal reveal-d${(i % 4) + 1}`} href={b.href}>
+          <img src={b.logo} alt={b.name} loading="lazy" />
+          <span class="mi-name">{b.name}</span>
+          <span class="mi-tag">{b.tagline}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mi { padding-top: 70px; padding-bottom: 110px; }
+  .mi h1 { font-size: clamp(40px, 4.4vw, 60px); margin: 16px 0 20px; }
+  .mi-lead { max-width: 700px; font-size: 18px; margin-bottom: 48px; }
+  .mi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .mi-item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: inherit; text-decoration: none; transition: background .4s var(--ease); }
+  .mi-item:hover { background: #fffdf8; }
+  .mi-item img { height: 80px; max-width: 80%; object-fit: contain; }
+  .mi-name { font-family: var(--serif); font-size: 26px; }
+  .mi-tag { font-size: 14px; color: var(--ink-soft); }
+</style>
