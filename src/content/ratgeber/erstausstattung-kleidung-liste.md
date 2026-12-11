@@ -5,7 +5,7 @@ motif: body
 category: erstausstattung
 kurz: "Für die ersten Wochen braucht ein Baby etwa fünf bis sieben Bodys, vier bis sechs Strampler oder Hosen mit Oberteil, drei bis vier Schlafanzüge, zwei Strickjacken, Mützchen, Söckchen und je nach Jahreszeit einen Overall. Mehr ist selten nötig, weil Babys schnell wachsen."
 date: 2026-11-22
-updated: 2026-12-08
+updated: 2026-12-11
 image: /images/bb_h26_l25.jpg
 minutes: 6
 faq:
@@ -47,6 +47,8 @@ Für Winterbabys kommen wärmere Bodys, ein wattierter Overall und dickere Schla
 ## Welche Materialien sind sinnvoll?
 
 Weiche Baumwolle direkt auf der Haut, gern aus Bio-Anbau und auf Schadstoffe geprüft. Wolle oder Wolle-Seide wärmt im Winter, ohne zu überhitzen.
+
+Am Anfang braucht es nicht viel, eher gut ausgesuchte Basics, die sich miteinander kombinieren lassen. Wir raten zu zwei oder drei Merino-Hosen, die mitwachsen. Das ist eine einmalige Anschaffung, von der Sie lange etwas haben. In neutralen Farben passen sie für Mädchen und Jungen und später auch für Geschwisterkinder. Dazu ein paar Oberteile und ein guter Body von Petit Bateau, mehr braucht es für den Start kaum.
 
 ## Die Liste gemeinsam durchgehen
 

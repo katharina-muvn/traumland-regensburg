@@ -11,7 +11,7 @@ faq:
   - q: "Was kostet eine Geburtsliste?"
     a: "Die Geburtsliste ist ein Service unseres Ladens. Sprechen Sie uns an, wir erklären Ihnen gern alles Weitere."
   - q: "Können auch Verwandte von außerhalb etwas schenken?"
-    a: "Ja. Sie rufen uns an, wir sagen ihnen, was noch fehlt, und besprechen, wie das Geschenk zu Ihnen kommt."
+    a: "Ja. Sie rufen uns an, wir sagen ihnen, was noch fehlt, und schicken das Geschenk auf Wunsch direkt an die Eltern."
 ---
 
 ## Was ist eine Geburtsliste?
@@ -25,9 +25,12 @@ Ohne Liste kommen oft fünf Bodys in Größe 56 und kein Schlafsack. Mit Liste s
 ## So legen Sie die Liste an
 
 1. Vereinbaren Sie einen Termin oder kommen Sie vorbei
-2. Wir gehen mit Ihnen das Sortiment durch und notieren Ihre Wünsche
-3. Sie geben den Namen der Liste an Familie und Freunde weiter
-4. Wer schenken möchte, kommt in den Laden oder ruft an
+2. Sie suchen aus, was Ihr Baby braucht, in den passenden Größen
+3. Wir fotografieren Ihre Auswahl und legen daraus einen Geschenketisch mit Liste an
+4. Familie und Freunde wählen aus der Liste, in jeder Preisklasse ist etwas dabei
+5. Wir haken jedes Geschenk ab, damit nichts doppelt kommt
+
+So bekommen Sie genau das, was Sie sich gewünscht haben.
 
 ## Welche Teile eignen sich?
 

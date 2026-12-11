@@ -11,7 +11,7 @@ faq:
   - q: "Wann ist die Dult in Regensburg?"
     a: "Die Regensburger Dult findet zweimal im Jahr statt, als Maidult im Frühjahr und als Herbstdult im Spätsommer. Die genauen Termine veröffentlicht die Stadt Regensburg."
   - q: "Führt Traumland Kindertracht?"
-    a: "Fragen Sie uns vor der Dult nach dem aktuellen Angebot. Passende Bodys, Shirts, Strickjacken und Strumpfhosen für darunter finden Sie bei uns auf jeden Fall."
+    a: "Ja. Unsere Kindertracht kommt im Frühjahr rechtzeitig zur Maidult in den Laden. Passende Bodys, Shirts, Strickjacken und Strumpfhosen für darunter finden Sie bei uns das ganze Jahr."
 ---
 
 ## Tracht für Kinder: lohnt sich das?
@@ -35,4 +35,4 @@ Kinder wollen Karussell fahren, rennen und sitzen. Achten Sie auf Kleidung, in d
 
 ## Vorbereitung in der Altstadt
 
-Bei Traumland in der Fröhliche-Türken-Straße finden Sie alles für unter die Tracht: Bodys, Shirts, Strumpfhosen und Strickjacken. Fragen Sie uns vor der Dult per Nachricht, was gerade da ist.
+Bei Traumland in der Fröhliche-Türken-Straße kommt die Kindertracht im Frühjahr zur Maidult. Dazu finden Sie alles für unter die Tracht: Bodys, Shirts, Strumpfhosen und Strickjacken. Fragen Sie uns vor der Dult per Nachricht, was gerade da ist.

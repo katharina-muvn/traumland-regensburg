@@ -20,7 +20,7 @@ const embed = `https://www.google.com/maps?q=${encodeURIComponent(shop.name + ',
       {shop.hours ? (
         <div class="hours">
           {order.map((d) => (
-            <p class="hrow"><span>{dayNames[d]}</span><span class="lead"></span><span>{shop.hours![d]?.map(([o, c]) => `${o}–${c}`).join(' · ') || 'geschlossen'}</span></p>
+            <p class="hrow"><span>{dayNames[d]}</span><span class="lead"></span><span>{shop.hours![d] === undefined ? 'bitte anrufen' : shop.hours![d].map(([o, c]) => `${o}–${c}`).join(' · ') || 'geschlossen'}</span></p>
           ))}
         </div>
       ) : (

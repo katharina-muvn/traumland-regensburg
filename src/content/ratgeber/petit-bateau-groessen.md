@@ -5,7 +5,7 @@ motif: lupe
 category: petit-bateau
 kurz: "Petit Bateau fällt eher schmal und lang aus. Entscheidend ist die Körperlänge in Zentimetern auf dem Etikett, nicht das Alter. Für Babys, die für ihr Alter groß sind, nehmen Sie die nächste Stufe."
 date: 2026-11-02
-updated: 2026-12-08
+updated: 2026-12-11
 image: /images/cat_culottes.jpg
 minutes: 6
 featured: true
@@ -43,6 +43,8 @@ Richtwerte nach der Petit Bateau Größentabelle. Verbindlich ist die Angabe am 
 ## Sollte ich Petit Bateau eine Nummer größer kaufen?
 
 Messen Sie zuerst. Liegt Ihr Kind am oberen Ende einer Spanne oder darüber, nehmen Sie die nächste Stufe. Bei Bodys mit Druckknöpfen im Schritt fällt eine zu knappe Länge sofort auf, weil die Knöpfe spannen.
+
+Unsere Erfahrung aus dem Laden: Petit Bateau fällt kleiner aus als deutsche Größen. Ist ein Baby drei Monate alt, verkaufen wir meist schon die Größe 6 Monate.
 
 Für Geschenke empfehlen wir grundsätzlich eine Stufe mehr. Ein Body in 3 oder 6 Monaten wird garantiert getragen, ein Body in 1 Monat oft nur ein paar Wochen.
 

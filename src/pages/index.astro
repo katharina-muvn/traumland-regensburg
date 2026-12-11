@@ -4,11 +4,14 @@ import Reviews from '../components/Reviews.astro';
 import Visit from '../components/Visit.astro';
 import { getCollection } from 'astro:content';
 import { categories } from '../content.config';
-import { shop, waLink, brands } from '../data/shop';
+import { shop, waLink, brands, news } from '../data/shop';
 
 const posts = (await getCollection('ratgeber'))
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || +b.data.date - +a.data.date)
   .slice(0, 3);
+
+const today = new Date().toISOString().slice(0, 10);
+const currentNews = news.filter((n) => n.bis >= today);
 
 const looks = [
   { img: 'basics-bodys.jpg', title: 'Wickelbodys und alles für den Start', tag: 'Starter fürs Baby' },
@@ -61,6 +64,25 @@ const faq = {
     <span aria-hidden="true">·</span>
     <a class="cap link" href={shop.reviewsUrl} target="_blank" rel="noopener">5,0 von 5 bei Google</a>
   </div>
+
+  {/* AKTUELL IM LADEN */}
+  {currentNews.length > 0 && (
+    <section class="wrap news" id="aktuell" aria-labelledby="news-h">
+      <div class="news-head">
+        <p class="cap reveal">Gerade bei uns</p>
+        <h2 id="news-h" class="reveal reveal-d1">Aktuell im Laden</h2>
+      </div>
+      <div class="news-grid">
+        {currentNews.map((n, i) => (
+          <article class={`news-item reveal reveal-d${(i % 4) + 1}`} data-bis={n.bis}>
+            <p class="cap">{n.cap}</p>
+            <h3>{n.title}</h3>
+            <p>{n.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   <!-- BRIEF -->
   <section class="wrap letter" id="ueber-uns">
@@ -140,6 +162,7 @@ const faq = {
         {brands.map((b, i) => (
           <div class={`brand reveal reveal-d${(i % 4) + 1} ${b.main ? 'brand-main' : ''}`}>
             {b.logo ? <img src={b.logo} alt={b.name} loading="lazy" /> : <span class="brand-name">{b.name}</span>}
+            {b.text && <span class="brand-text">{b.text}</span>}
           </div>
         ))}
       </div>
@@ -154,8 +177,10 @@ const faq = {
       <div class="service-grid">
         <article class="reveal reveal-d1"><p class="cap num">01</p><h3>Erstausstattung mit Termin</h3><p>Eine halbe Stunde nur für Sie. Wir gehen gemeinsam durch, was ein Neugeborenes wirklich braucht und in welcher Größe.</p><a class="link-static" href="/termin">Termin anfragen</a></article>
         <article class="reveal reveal-d2"><p class="cap num">02</p><h3>Geschenke, fertig verpackt</h3><p>Nennen Sie Anlass, Alter und Budget. Wir packen liebevoll ein, Sie holen in der Altstadt ab.</p><a class="link-static" href={waLink('Hallo Traumland-Team, ich suche ein Geschenk. Anlass: … Alter: … Budget: …')} target="_blank" rel="noopener">Geschenk anfragen</a></article>
-        <article class="reveal reveal-d3"><p class="cap num">03</p><h3>Geburtsliste im Laden</h3><p>Ihre Wünsche liegen bei uns bereit. Großeltern, Paten und Freunde kaufen passend ein, ohne doppelte Geschenke.</p><a class="link-static" href={`tel:${shop.phoneIntl}`}>Anrufen und anlegen</a></article>
-        <article class="reveal reveal-d4"><p class="cap num">04</p><h3>Ehrliche Größenberatung</h3><p>Petit Bateau misst in Zentimetern statt in Konfektionsgrößen. Wir zeigen Ihnen, was heute passt und im Frühjahr noch sitzt.</p><a class="link-static" href="/ratgeber/petit-bateau-groessen">Zum Größenratgeber</a></article>
+        <article class="reveal reveal-d3"><p class="cap num">03</p><h3>Geburtsliste mit Geschenketisch</h3><p>Sie suchen aus, was Ihr Baby braucht. Wir fotografieren alles und legen eine Liste an. Familie und Freunde wählen daraus in jeder Preisklasse, wir haken ab, und Sie bekommen genau Ihre Wünsche in der passenden Größe.</p><a class="link-static" href="/ratgeber/geburtsliste-wunschliste">So funktioniert es</a></article>
+        <article class="reveal reveal-d4"><p class="cap num">04</p><h3>Ehrliche Größenberatung</h3><p>Petit Bateau fällt kleiner aus als deutsche Größen. Wir zeigen Ihnen, was heute passt und im Frühjahr noch sitzt.</p><a class="link-static" href="/ratgeber/petit-bateau-groessen">Zum Größenratgeber</a></article>
+        <article class="reveal reveal-d1"><p class="cap num">05</p><h3>Bestellen per Telefon</h3><p>Sagen Sie uns Artikel und Größe, wir schicken an Ihre Adresse. Gutscheine zahlen Sie per PayPal oder Überweisung, wir versenden sie in einer schönen Karte.</p><a class="link-static" href={`tel:${shop.phoneIntl}`}>Anrufen</a></article>
+        <article class="reveal reveal-d2"><p class="cap num">06</p><h3>Zurücklegen und Zeit lassen</h3><p>Wir legen Ihnen Teile gern zurück. Und während Sie schauen, gibt es Espresso, Tee, heiße Schokolade oder ein Glas Crémant. Die Gummibärchen stehen immer bereit.</p><a class="link-static" href={waLink('Hallo Traumland-Team, könnten Sie mir bitte etwas zurücklegen? Artikel: … Größe: …')} target="_blank" rel="noopener">Zurücklegen lassen</a></article>
       </div>
     </div>
   </section>
@@ -256,11 +281,14 @@ const faq = {
   .brands-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 44px; flex-wrap: wrap; }
   .brands-head h2 { font-size: clamp(36px, 3.6vw, 48px); margin-top: 10px; }
   .brands-head p.muted { max-width: 520px; font-size: 17px; }
-  .brands-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .brands-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
   .brand { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 150px; display: flex; align-items: center; justify-content: center; padding: 28px; background: transparent; transition: background .4s var(--ease); }
   .brand:hover { background: #fffdf8; }
   .brand img { max-height: 64px; max-width: 80%; object-fit: contain; filter: grayscale(1); opacity: .8; transition: filter .4s, opacity .4s; }
   .brand:hover img { filter: none; opacity: 1; }
+  .brand img[src*="lille-toni"] { max-height: 110px; }
+  .brand { flex-direction: column; gap: 14px; text-align: center; }
+  .brand-text { font-size: 14px; color: var(--ink-soft); letter-spacing: .02em; }
   .brand-name { font-family: var(--serif); font-size: 26px; color: var(--ink-soft); }
   .brand-main { grid-column: span 2; }
   .brand-main .brand-name { font-size: 40px; color: var(--ink); }
@@ -268,7 +296,15 @@ const faq = {
 
   .service { background: var(--ink); color: var(--paper); padding: 110px 0; }
   .service h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 12px 0 56px; }
-  .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; }
+
+  .news { padding: 90px 0 30px; }
+  .news-head h2 { font-size: clamp(36px, 3.6vw, 48px); margin: 10px 0 40px; }
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .news-item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 30px 28px 34px; display: flex; flex-direction: column; gap: 10px; transition: background .4s var(--ease); }
+  .news-item:hover { background: #fffdf8; }
+  .news-item h3 { font-size: 26px; line-height: 1.2; }
+  .news-item p:not(.cap) { color: var(--ink-soft); font-size: 16px; }
   .service article { border-top: 1px solid rgba(255,255,255,.25); padding-top: 24px; display: flex; flex-direction: column; gap: 12px; transition: border-color .4s; }
   .service article:hover { border-color: var(--accent-light); }
   .service h3 { font-size: 28px; }
@@ -316,6 +352,14 @@ const faq = {
 </style>
 
 <script>
+  // Abgelaufene Hinweise ausblenden, auch wenn die Seite seit dem letzten Build nicht neu gebaut wurde
+  {
+    const today = new Date().toISOString().slice(0, 10);
+    document.querySelectorAll<HTMLElement>('[data-bis]').forEach((el) => { if ((el.dataset.bis || '') < today) el.remove(); });
+    const news = document.getElementById('aktuell');
+    if (news && !news.querySelector('[data-bis]')) news.remove();
+  }
+
   // Karussell
   const track = document.getElementById('looks-track');
   document.querySelectorAll<HTMLButtonElement>('.arrow').forEach((b) =>

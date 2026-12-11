@@ -23,8 +23,18 @@ export const shop = {
   facebook: 'https://www.facebook.com/TraumlandRegensburg',
   rating: { value: 5.0, count: 7 },
   years: 30,
-  // Öffnungszeiten: null = noch nicht bestätigt. Format: [Tag 0=So..6=Sa] -> [["10:00","13:00"],["14:00","18:00"]]
-  hours: null as null | Record<number, [string, string][]>,
+  // Öffnungszeiten. Format: [Tag 0=So..6=Sa] -> [["10:00","13:00"],["14:00","18:00"]]
+  // [] = geschlossen. Fehlt ein Tag ganz, steht dort "Zeiten bitte telefonisch erfragen".
+  // Stand 10.12.2026 laut Petra: Mo, Di, Mi, Fr mit Mittagspause 13–14 Uhr, Do durchgehend.
+  // TODO: Samstag und Ende am Donnerstag von Petra bestätigen lassen.
+  hours: {
+    0: [],
+    1: [['10:00', '13:00'], ['14:00', '18:00']],
+    2: [['10:00', '13:00'], ['14:00', '18:00']],
+    3: [['10:00', '13:00'], ['14:00', '18:00']],
+    4: [['10:00', '18:00']],
+    5: [['10:00', '13:00'], ['14:00', '18:00']],
+  } as null | Record<number, [string, string][]>,
 };
 
 export const waLink = (text: string) =>
@@ -48,12 +58,38 @@ export const reviews = [
 export const dayNames = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 
 // Marken: logo = Pfad unter /public, z. B. '/images/marken/mamelo.svg'. Ohne Logo wird der Name gezeigt.
-export const brands: { name: string; logo?: string; main?: boolean }[] = [
+export const brands: { name: string; logo?: string; main?: boolean; text?: string }[] = [
   { name: 'Petit Bateau', main: true },
-  { name: '[Marke 2]' },
-  { name: '[Marke 3]' },
-  { name: '[Marke 4]' },
-  { name: '[Marke 5]' },
-  { name: '[Marke 6]' },
-  { name: '[Marke 7]' },
+  { name: 'Lille Toni', logo: '/images/marken/lille-toni.svg', text: 'Merino zum Mitwachsen' },
+  { name: 'mamelo', logo: '/images/marken/mamelo.svg', text: 'Merino-Babyware zum Mitwachsen' },
+  { name: 'Halfen', logo: '/images/marken/halfen.svg', text: 'Walkanzüge und Walkjacken aus Deutschland' },
+  { name: 'aden + anais', logo: '/images/marken/aden-anais.svg', text: 'Mulltücher' },
+];
+
+// Aktuelles im Laden. Einträge verschwinden nach "bis" automatisch von der Seite.
+export const news: { cap: string; title: string; text: string; bis: string }[] = [
+  {
+    cap: 'Aktion',
+    title: '20 % auf Winterjacken und Schneeanzüge',
+    text: 'Solange der Vorrat reicht. Fragen Sie gern vorab nach Ihrer Größe.',
+    bis: '2027-02-28',
+  },
+  {
+    cap: 'Am Samstag vor Weihnachten',
+    title: 'Bratapfelglühwein und Gugelhupf',
+    text: 'Vor dem Laden warten eine riesige Schokolade, Lollis und ein Lebkuchen-Aufsteller für Ihr Weihnachtsfoto mit den Kindern.',
+    bis: '2026-12-20',
+  },
+  {
+    cap: 'Neu eingetroffen',
+    title: 'Weihnachts-Outfits von Lille Toni',
+    text: 'Zum Beispiel die Merino-Mitwachshose für 0 bis 1 Jahr, unter anderem in Moos und Burgund.',
+    bis: '2027-01-31',
+  },
+  {
+    cap: 'Im Frühjahr',
+    title: 'Kindertracht zur Dult',
+    text: 'Unsere Tracht für Kinder kommt rechtzeitig zur Maidult in den Laden.',
+    bis: '2027-05-31',
+  },
 ];

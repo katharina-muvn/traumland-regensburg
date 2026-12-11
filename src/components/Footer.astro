@@ -17,7 +17,7 @@ const order = [1, 2, 3, 4, 5, 6, 0];
     <div>
       <p class="cap ftr-h">Öffnungszeiten</p>
       {shop.hours ? order.map((d) => (
-        <p class="ftr-row"><span>{dayNames[d]}</span><span>{shop.hours![d]?.map(([o, c]) => `${o}–${c}`).join(', ') || 'geschlossen'}</span></p>
+        <p class="ftr-row"><span>{dayNames[d]}</span><span>{shop.hours![d] === undefined ? 'bitte anrufen' : shop.hours![d].map(([o, c]) => `${o}–${c}`).join(', ') || 'geschlossen'}</span></p>
       )) : <p class="ftr-muted">Aktuelle Zeiten gern telefonisch unter {shop.phone}.</p>}
     </div>
     <div>
